@@ -49,10 +49,10 @@ const tieneMusica = Boolean(modulos?.musica);
   aria-expanded="false"
   aria-controls="demo-onboarding"
   aria-label={nombreDemo ? `Mostrar indicaciones de ${nombreDemo}` : 'Mostrar indicaciones interactivas'}
-  class="demo-ayuda-btn fixed bottom-[1.375rem] left-[4.1rem] z-[38] flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-soft)] backdrop-blur-md active:scale-95 sm:hidden"
+  class="demo-ayuda-btn fixed bottom-[1.375rem] left-[4.25rem] z-[38] flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-soft)] text-[var(--ink)] backdrop-blur-md active:scale-95 sm:hidden"
 >
   <svg
-    class="h-4 w-4"
+    class="h-3.5 w-3.5"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -201,15 +201,22 @@ const tieneMusica = Boolean(modulos?.musica);
   }
 
   .demo-ayuda-btn {
-    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
-    color: var(--ink-muted);
-    box-shadow: 0 8px 20px -14px color-mix(in srgb, var(--ink) 32%, transparent);
+    background-color: color-mix(in srgb, var(--surface) 78%, transparent);
+    color: var(--ink);
     opacity: 1;
     transition:
       opacity 0.25s var(--ease),
-      transform 0.2s var(--ease);
+      transform 0.2s var(--ease),
+      background-color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
+  }
+  @media (hover: hover) {
+    .demo-ayuda-btn:hover {
+      background-color: color-mix(in srgb, var(--surface) 90%, transparent);
+      border-color: color-mix(in srgb, var(--ink) 26%, var(--bg));
+    }
   }
   .demo-ayuda-btn[aria-expanded='true'] {
     opacity: 0;

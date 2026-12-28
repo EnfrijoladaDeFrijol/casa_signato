@@ -3,11 +3,24 @@ import {
   MARCA,
   esWhatsappActivo,
   obtenerEnlaceCotizacion,
-  obtenerEtiquetaCtaCotizar,
 } from '../../data/marca';
 import { PLANES_INFO, PLANES_ORDEN } from '../../utils/planes';
 
+type PlanId = (typeof PLANES_ORDEN)[number];
+
 const usaWhatsapp = esWhatsappActivo();
+
+const ESTILO_TARJETA: Record<PlanId, string> = {
+  plata: 'paquete-card--plata hover:-translate-y-1',
+  oro: 'paquete-card--oro hover:-translate-y-1 lg:-translate-y-2 lg:hover:-translate-y-3',
+  diamante: 'paquete-card--diamante hover:-translate-y-1',
+};
+
+const ESTILO_BOTON: Record<PlanId, string> = {
+  plata: 'paquete-cta--bosque',
+  oro: 'paquete-cta--salvia',
+  diamante: 'paquete-cta--bosque',
+};
 ---
 
 <section id="paquetes" class="velo-scope py-16 sm:py-24">
@@ -20,33 +33,36 @@ const usaWhatsapp = esWhatsappActivo();
       <h2 class="font-display text-4xl font-medium leading-[1.06] text-signato-contraste sm:text-5xl">
         Paquetes
       </h2>
-      <p class="mt-2.5 text-sm leading-relaxed text-signato-contraste/75 sm:text-base">
+      <p class="mt-2.5 text-sm leading-relaxed text-signato-contraste/70 sm:text-base">
         Envíos ilimitados y entrega en 24 a 72 hrs.
       </p>
     </div>
 
-    <div class="mt-10 grid gap-5 lg:grid-cols-3 lg:items-stretch">
+    <div class="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-3 lg:items-stretch lg:gap-6">
       {PLANES_ORDEN.map((planId, idx) => {
         const plan = PLANES_INFO[planId];
         const enlace = obtenerEnlaceCotizacion(plan.nombre);
-        const etiquetaBoton = obtenerEtiquetaCtaCotizar(plan.nombre);
 
         return (
           <article
+            id={`paquete-${plan.id}`}
             data-reveal
             style={`--rv: ${idx}`}
             class:list={[
-              'flex flex-col justify-between rounded-3xl p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7',
-              plan.destacado ? 'glass-card-featured' : 'glass-surface',
+              'paquete-card flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl p-7 active:scale-[0.99] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 sm:p-8',
+              plan.id === 'oro' && 'motion-reduce:lg:hover:-translate-y-2',
+              ESTILO_TARJETA[plan.id],
             ]}
           >
-            <div>
-              <div class="flex items-baseline justify-between gap-2 border-b border-signato-secundario/35 pb-3">
-                <h3 class="font-display text-3xl font-semibold text-signato-contraste">{plan.nombre}</h3>
+            <div class="relative z-[2]">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-display text-3xl font-semibold leading-none text-signato-contraste sm:text-[2.1rem]">
+                  {plan.nombre}
+                </h3>
                 <span
                   class:list={[
-                    'text-[11px] font-semibold uppercase tracking-[0.18em]',
-                    plan.destacado ? 'text-signato-principal' : 'text-signato-contraste/60',
+                    'text-[10.5px] font-semibold uppercase tracking-[0.18em]',
+                    plan.destacado ? 'text-[#587855]' : 'text-signato-contraste/55',
                   ]}
                 >
                   {plan.etiqueta}
@@ -54,25 +70,45 @@ const usaWhatsapp = esWhatsappActivo();
               </div>
 
               <p class="mt-4 flex items-baseline gap-1.5">
-                <span class="font-display text-5xl font-medium leading-none text-signato-contraste">
+                <span class="font-display text-5xl font-medium leading-none tracking-[-0.02em] text-signato-contraste">
                   ${plan.precioMXN}
                 </span>
-                <span class="text-xs font-medium uppercase tracking-wider text-signato-contraste/65">
+                <span class="text-xs font-medium uppercase tracking-wider text-signato-contraste/55">
                   MXN
                 </span>
               </p>
 
-              <p class="mt-3 text-sm leading-relaxed text-signato-contraste/80">{plan.descripcion}</p>
+              <p class="mt-3 text-sm leading-relaxed text-signato-contraste/72">
+                {plan.descripcion}
+              </p>
 
-              <ul class="mt-6 space-y-2.5 border-t border-signato-secundario/40 pt-5 text-sm text-signato-contraste/85">
-                {plan.beneficios.map((beneficio) => (
-                  <li class="flex items-start gap-2.5">
-                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-signato-principal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                      <path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                    <span>{beneficio}</span>
-                  </li>
-                ))}
+              <div class="paquete-divisor my-6 h-px w-full" aria-hidden="true"></div>
+
+              <ul class="space-y-2.5 text-sm text-signato-contraste/82">
+                {plan.beneficios.map((beneficio) => {
+                  const esHeredado = beneficio.startsWith('Todo lo de ');
+                  return (
+                    <li class="flex items-start gap-2.5">
+                      <svg
+                        class="mt-0.5 h-4 w-4 shrink-0 text-[#62855F]"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="m5 12.5 4.5 4.5L19 7.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span class={esHeredado ? 'font-medium text-[#4F6F4C]' : undefined}>
+                        {beneficio}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
@@ -80,39 +116,477 @@ const usaWhatsapp = esWhatsappActivo();
               href={enlace}
               target={usaWhatsapp ? '_blank' : undefined}
               rel={usaWhatsapp ? 'noopener noreferrer' : undefined}
+              data-paquete-respaldo={usaWhatsapp ? undefined : MARCA.email}
               class:list={[
-                'mt-7 inline-flex min-h-[48px] w-full items-center justify-center rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-all active:scale-[0.98]',
-                plan.destacado
-                  ? 'bg-signato-principal text-signato-lienzo hover:bg-signato-contraste'
-                  : 'bg-signato-contraste text-signato-lienzo hover:bg-signato-principal',
+                'paquete-cta relative z-[2] mt-8 inline-flex min-h-[48px] w-full items-center justify-center rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em]',
+                ESTILO_BOTON[plan.id],
               ]}
             >
-              {etiquetaBoton}
+              Elegir {plan.nombre}
             </a>
           </article>
         );
       })}
     </div>
 
-    <div data-reveal class="glass-surface mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl p-5 sm:flex-row sm:items-center sm:px-7">
-      <div class="max-w-xl">
-        <p class="text-sm font-semibold text-signato-contraste">¿Necesitas un extra?</p>
-        <p class="mt-1 text-xs leading-relaxed text-signato-contraste/75 sm:text-sm">
+    <div
+      data-reveal
+      class="glass-surface mt-6 flex w-full flex-col gap-4 rounded-3xl p-6 sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 sm:py-6"
+    >
+      <div class="min-w-0">
+        <p class="text-base font-bold text-signato-contraste">
+          ¿Necesitas un extra?
+        </p>
+        <p class="mt-1 text-sm leading-relaxed text-signato-contraste/75">
           Suma música, boletos o formulario a cualquier paquete.{' '}
-          <span class="font-semibold text-signato-contraste">{MARCA.email}</span>
+          <a
+            href={`mailto:${MARCA.email}`}
+            class="font-bold text-signato-contraste underline decoration-signato-secundario underline-offset-4 transition-colors hover:text-[#587855] motion-reduce:transition-none"
+          >
+            {MARCA.email}
+          </a>
         </p>
       </div>
 
-      <button
-        type="button"
-        data-copiar-correo={MARCA.email}
-        class="inline-flex min-h-[48px] w-full shrink-0 cursor-pointer items-center justify-center rounded-full border border-signato-contraste/25 bg-white/75 px-5 text-xs font-semibold uppercase tracking-[0.13em] text-signato-contraste transition-all hover:border-signato-principal hover:bg-white active:scale-[0.98] sm:w-auto"
-      >
-        <span class="cs-swap">
-          <span data-swap-a>Copiar correo</span>
-          <span data-swap-b class="text-signato-principal">Correo copiado</span>
-        </span>
-      </button>
+      <div class="shrink-0">
+        <button
+          type="button"
+          data-copiar-simple={MARCA.email}
+          class="copia-boton inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-full border border-signato-contraste/15 bg-white/80 px-6 text-xs font-semibold uppercase tracking-[0.14em] text-signato-contraste transition-[color,background-color,border-color,transform] duration-200 hover:border-[#8BA888]/55 hover:bg-white/95 hover:text-[#4F6F4C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8BA888]/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 sm:w-auto"
+        >
+          <span class="copia-pila">
+            <span class="copia-estado copia-estado--a whitespace-nowrap">
+              <span>Copiar correo</span>
+            </span>
+            <span class="copia-estado copia-estado--b whitespace-nowrap text-[#4F6F4C]" aria-hidden="true">
+              <span>Correo copiado</span>
+            </span>
+          </span>
+        </button>
+        <span class="sr-only" aria-live="polite" data-copiar-aviso></span>
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  /* ───────── Tarjetas de paquete: materialidad mineral editorial ───────── */
+  #paquetes .paquete-card {
+    position: relative;
+    overflow: hidden;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition:
+      opacity 520ms var(--cs-ease),
+      transform 520ms var(--cs-ease),
+      translate 280ms var(--cs-ease),
+      scale 180ms var(--cs-ease),
+      box-shadow 320ms var(--cs-ease),
+      border-color 260ms ease;
+  }
+
+  @media (min-width: 1024px) {
+    #paquetes .paquete-card {
+      -webkit-backdrop-filter: blur(18px) saturate(138%);
+      backdrop-filter: blur(18px) saturate(138%);
+    }
+  }
+
+  #paquetes .paquete-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    height: 1px;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* Plata: perla fría ultrasutil + filo superior plateado de 1px */
+  #paquetes .paquete-card--plata {
+    background: linear-gradient(
+      160deg,
+      rgba(247, 249, 249, 0.86) 0%,
+      rgba(235, 239, 240, 0.68) 100%
+    );
+    border: 1px solid rgba(154, 166, 168, 0.34);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      0 16px 34px -24px rgba(54, 62, 53, 0.14),
+      0 4px 12px -4px rgba(54, 62, 53, 0.06);
+  }
+
+  #paquetes .paquete-card--plata::before {
+    left: 10%;
+    right: 10%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(198, 210, 213, 0.8) 28%,
+      rgba(255, 255, 255, 0.98) 50%,
+      rgba(198, 210, 213, 0.8) 72%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  #paquetes .paquete-card--plata:hover {
+    border-color: rgba(140, 154, 157, 0.48);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      0 22px 42px -24px rgba(54, 62, 53, 0.19),
+      0 8px 18px -8px rgba(54, 62, 53, 0.09);
+  }
+
+  #paquetes .paquete-card--plata .paquete-divisor {
+    background-color: rgba(142, 156, 159, 0.24);
+  }
+
+  /* Oro: champán-salvia cálido + halo interior superior + sombra bosque rica */
+  #paquetes .paquete-card--oro {
+    background: linear-gradient(
+      160deg,
+      rgba(252, 249, 240, 0.9) 0%,
+      rgba(242, 238, 224, 0.72) 55%,
+      rgba(234, 240, 232, 0.74) 100%
+    );
+    border: 1px solid rgba(186, 162, 108, 0.42);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 252, 242, 0.96),
+      inset 0 20px 30px -20px rgba(214, 193, 138, 0.24),
+      0 24px 48px -24px rgba(54, 62, 53, 0.22),
+      0 8px 20px -8px rgba(54, 62, 53, 0.11);
+  }
+
+  #paquetes .paquete-card--oro::before {
+    left: 8%;
+    right: 8%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 251, 238, 0) 0%,
+      rgba(216, 194, 140, 0.76) 28%,
+      rgba(255, 253, 246, 0.98) 50%,
+      rgba(216, 194, 140, 0.76) 72%,
+      rgba(255, 251, 238, 0) 100%
+    );
+  }
+
+  #paquetes .paquete-card--oro:hover {
+    border-color: rgba(178, 152, 95, 0.56);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 253, 245, 0.98),
+      inset 0 22px 32px -20px rgba(214, 193, 138, 0.28),
+      0 28px 54px -24px rgba(54, 62, 53, 0.27),
+      0 12px 24px -10px rgba(54, 62, 53, 0.13);
+  }
+
+  #paquetes .paquete-card--oro .paquete-divisor {
+    background-color: rgba(186, 162, 108, 0.28);
+  }
+
+  /* Diamante: cristal frío-iridiscente + doble reflejo interior + destello sutil */
+  #paquetes .paquete-card--diamante {
+    background: linear-gradient(
+      155deg,
+      rgba(252, 253, 254, 0.92) 0%,
+      rgba(238, 244, 247, 0.74) 55%,
+      rgba(245, 242, 248, 0.7) 100%
+    );
+    border: 1px solid rgba(160, 178, 192, 0.42);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.52),
+      0 18px 38px -24px rgba(54, 62, 53, 0.16),
+      0 6px 14px -6px rgba(54, 62, 53, 0.07);
+  }
+
+  #paquetes .paquete-card--diamante::before {
+    left: 10%;
+    right: 10%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(202, 220, 234, 0.85) 30%,
+      rgba(255, 255, 255, 1) 50%,
+      rgba(218, 212, 232, 0.82) 70%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  #paquetes .paquete-card--diamante:hover {
+    border-color: rgba(145, 168, 186, 0.56);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.62),
+      0 24px 46px -24px rgba(54, 62, 53, 0.21),
+      0 10px 20px -8px rgba(54, 62, 53, 0.1);
+  }
+
+  #paquetes .paquete-card--diamante .paquete-divisor {
+    background-color: rgba(154, 174, 188, 0.26);
+  }
+
+  #paquetes .paquete-card--diamante::after {
+    content: '';
+    position: absolute;
+    top: -25%;
+    bottom: -25%;
+    left: 0;
+    width: 55%;
+    pointer-events: none;
+    z-index: 3;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(244, 250, 255, 0.1) 28%,
+      rgba(255, 255, 255, 0.36) 50%,
+      rgba(242, 246, 253, 0.12) 72%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: translate3d(-175%, 0, 0) skewX(-20deg);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  @keyframes diamante-destello-inicial {
+    0% {
+      transform: translate3d(-175%, 0, 0) skewX(-20deg);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.9;
+    }
+    80% {
+      opacity: 0.85;
+    }
+    100% {
+      transform: translate3d(265%, 0, 0) skewX(-20deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes diamante-destello-hover {
+    0% {
+      transform: translate3d(-175%, 0, 0) skewX(-20deg);
+      opacity: 0;
+    }
+    18% {
+      opacity: 0.95;
+    }
+    82% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translate3d(265%, 0, 0) skewX(-20deg);
+      opacity: 0;
+    }
+  }
+
+  #paquetes .paquete-card--diamante[data-destello='inicial']::after {
+    animation: diamante-destello-inicial 1150ms cubic-bezier(0.22, 1, 0.36, 1) 280ms 1 forwards;
+  }
+
+  #paquetes .paquete-card--diamante:hover::after {
+    animation: diamante-destello-hover 980ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+  }
+
+  /* ───────── Botones sólidos de paquete ───────── */
+  .paquete-cta {
+    color: #f7f6f2;
+    transition:
+      background-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .paquete-cta--bosque {
+    background-color: #363e35;
+    box-shadow: 0 10px 22px -12px rgba(54, 62, 53, 0.42);
+  }
+
+  .paquete-cta--bosque:hover {
+    background-color: #2c332b;
+    box-shadow: 0 14px 26px -12px rgba(54, 62, 53, 0.52);
+  }
+
+  .paquete-cta--bosque:focus-visible {
+    outline: 2px solid rgba(139, 168, 136, 0.85);
+    outline-offset: 2px;
+  }
+
+  .paquete-cta--salvia {
+    background-color: #8ba888;
+    box-shadow: 0 10px 22px -12px rgba(96, 126, 93, 0.44);
+  }
+
+  .paquete-cta--salvia:hover {
+    background-color: #7a9877;
+    box-shadow: 0 14px 26px -12px rgba(84, 112, 81, 0.52);
+  }
+
+  .paquete-cta--salvia:focus-visible {
+    outline: 2px solid rgba(54, 62, 53, 0.65);
+    outline-offset: 2px;
+  }
+
+  /* ───────── Pila sin brinco para COPIAR CORREO ───────── */
+  .copia-pila {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .copia-estado {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease,
+      visibility 200ms ease;
+  }
+
+  .copia-estado--b {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(3px);
+  }
+
+  [data-copiado='true'] .copia-estado--a {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-3px);
+  }
+
+  [data-copiado='true'] .copia-estado--b {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .copia-boton[data-copiado='true'] {
+    border-color: rgb(139 168 136 / 0.6);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #paquetes .paquete-card,
+    .paquete-cta,
+    .copia-estado {
+      transition: none !important;
+    }
+
+    #paquetes .paquete-card--diamante::after,
+    #paquetes .paquete-card--diamante[data-destello='inicial']::after,
+    #paquetes .paquete-card--diamante:hover::after {
+      animation: none !important;
+      opacity: 0 !important;
+      transform: none !important;
+    }
+
+    .copia-estado {
+      transform: none !important;
+    }
+  }
+</style>
+
+<script>
+  const aviso = document.querySelector<HTMLElement>('[data-copiar-aviso]');
+  const temporizadores = new WeakMap<HTMLElement, number>();
+
+  function copiarRespaldo(texto: string): boolean {
+    try {
+      const area = document.createElement('textarea');
+      area.value = texto;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  async function copiarTexto(texto: string): Promise<boolean> {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(texto);
+        return true;
+      } catch {
+        return copiarRespaldo(texto);
+      }
+    }
+    return copiarRespaldo(texto);
+  }
+
+  function anunciarCopia(correo: string) {
+    if (!aviso) return;
+    aviso.textContent = '';
+    window.requestAnimationFrame(() => {
+      aviso.textContent = `Correo copiado: ${correo}`;
+    });
+  }
+
+  function marcarCopiado(elemento: HTMLElement, duracion: number, correo: string) {
+    elemento.dataset.copiado = 'true';
+    anunciarCopia(correo);
+
+    window.clearTimeout(temporizadores.get(elemento));
+    temporizadores.set(
+      elemento,
+      window.setTimeout(() => {
+        elemento.dataset.copiado = 'false';
+      }, duracion),
+    );
+  }
+
+  // Botones de paquete sin WhatsApp: abren el mailto y copian el correo en segundo plano.
+  document.querySelectorAll<HTMLElement>('[data-paquete-respaldo]').forEach((elemento) => {
+    elemento.addEventListener('click', () => {
+      const correo = elemento.getAttribute('data-paquete-respaldo') ?? '';
+      if (!correo) return;
+      void copiarTexto(correo).then((ok) => {
+        if (ok) anunciarCopia(correo);
+      });
+    });
+  });
+
+  // Botón COPIAR CORREO de la barra inferior: muestra CORREO COPIADO por 2s sin brincar.
+  document.querySelectorAll<HTMLElement>('[data-copiar-simple]').forEach((elemento) => {
+    elemento.addEventListener('click', () => {
+      const correo = elemento.getAttribute('data-copiar-simple') ?? '';
+      if (!correo) return;
+      void copiarTexto(correo).then((ok) => {
+        if (ok) marcarCopiado(elemento, 2000, correo);
+      });
+    });
+  });
+
+  // Una sola pasada sutil del reflejo cristalino al revelarse Diamante en pantalla.
+  const tarjetaDiamante = document.querySelector<HTMLElement>('#paquete-diamante');
+  const reduceMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (tarjetaDiamante && !reduceMovimiento && 'IntersectionObserver' in window) {
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        for (const entrada of entradas) {
+          if (entrada.isIntersecting) {
+            tarjetaDiamante.dataset.destello = 'inicial';
+            tarjetaDiamante.addEventListener(
+              'animationend',
+              () => {
+                delete tarjetaDiamante.dataset.destello;
+              },
+              { once: true },
+            );
+            observador.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.35 },
+    );
+
+    observador.observe(tarjetaDiamante);
+  }
+</script>

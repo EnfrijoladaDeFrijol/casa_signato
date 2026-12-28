@@ -17,19 +17,19 @@ export const PASOS_PROCESO: PasoProceso[] = [
   {
     numero: '01',
     titulo: 'Elige tu estilo',
-    descripcion: 'Escoge diseño y paquete.',
+    descripcion: 'Escoge tu diseño y paquete.',
     icono: 'estilo',
   },
   {
     numero: '02',
     titulo: 'Envía tus datos',
-    descripcion: 'Mándanos fotos, horarios y música.',
+    descripcion: 'Mándanos fotos, horarios, ubicación y detalles.',
     icono: 'datos',
   },
   {
     numero: '03',
     titulo: 'Comparte tu enlace',
-    descripcion: 'Lista en 24–72 hrs para WhatsApp.',
+    descripcion: 'Recíbela en 24–72 hrs, lista para compartir.',
     icono: 'enlace',
     destacado: true,
   },

@@ -111,9 +111,9 @@ const abreFuera = esWhatsappActivo();
     aria-expanded="false"
     aria-controls="demo-paletas-panel"
     aria-label="Probar paletas de color"
-    class="demo-toggle flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-soft)] text-[var(--ink)] backdrop-blur-md transition-transform duration-200 active:scale-[0.98] sm:h-12 sm:w-auto sm:gap-2 sm:px-4"
+    class="demo-toggle flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-soft)] text-[var(--ink)] backdrop-blur-md transition-[transform,background-color,border-color] duration-200 active:scale-[0.98] sm:h-12 sm:w-auto sm:gap-2 sm:px-4"
   >
-    <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg class="h-4 w-4 shrink-0 sm:h-[1.125rem] sm:w-[1.125rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 3.5c-4.7 0-8.5 3.4-8.5 7.6 0 3.2 2.6 5.4 5.2 5.4h1.1c.8 0 1.4.6 1.4 1.4 0 .5-.2.9-.4 1.2-.3.5 0 1.1.6 1.1C16.900 20.200 20.500 16.400 20.500 11.600 20.500 6.900 16.700 3.500 12 3.500z" />
       <circle cx="8.2" cy="11" r="1" />
       <circle cx="12" cy="8" r="1" />
@@ -125,7 +125,14 @@ const abreFuera = esWhatsappActivo();
 
 <style>
   .demo-toggle {
-    background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+    background-color: color-mix(in srgb, var(--surface) 78%, transparent);
+  }
+
+  @media (hover: hover) {
+    .demo-toggle:hover {
+      background-color: color-mix(in srgb, var(--surface) 90%, transparent);
+      border-color: color-mix(in srgb, var(--ink) 26%, var(--bg));
+    }
   }
 
   .demo-panel {
