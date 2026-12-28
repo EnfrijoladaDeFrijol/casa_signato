@@ -1,124 +1,462 @@
 ---
 import { PASOS_PROCESO } from '../../data/landing';
+import BordeRasgado from '../secciones/BordeRasgado.astro';
 
 const estrellaD =
   'M8 1.5C8.3 5.2 10.8 7.7 14.5 8 10.8 8.3 8.3 10.8 8 14.5 7.7 10.8 5.2 8.3 1.5 8 5.2 7.7 7.7 5.2 8 1.5Z';
+
+// Coordenadas 1:1 con contenedor max-w-6xl (1104px útiles x 48px alto) sin non-scaling-stroke
+const curvaDesktopBase = 'M 173.3 24 C 287 4, 438 4, 552 24 C 666 44, 817 44, 930.7 24';
 ---
 
-<section id="como-funciona" class="velo-scope border-t border-signato-secundario/35 bg-white/45 py-12 sm:py-16 lg:py-20">
-  <div class="velo-orb velo-orb--arcilla -top-12 -left-16 h-56 w-56 opacity-45 lg:h-72 lg:w-72" aria-hidden="true"></div>
-  <div class="velo-orb velo-orb--salvia -right-16 -bottom-12 h-60 w-60 opacity-45 lg:h-72 lg:w-72" aria-hidden="true"></div>
+<section id="como-funciona" class="como-funciona-banda velo-scope py-20 sm:py-24 lg:py-28">
+  <BordeRasgado posicion="superior" />
 
-  <div class="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
+  <div class="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
     <div data-reveal class="mx-auto max-w-2xl text-center">
-      <div class="flex items-center justify-center gap-3">
-        <span class="h-px w-6 bg-signato-secundario" aria-hidden="true"></span>
-        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-signato-principal">Proceso sencillo</p>
-        <span class="h-px w-6 bg-signato-secundario" aria-hidden="true"></span>
+      <div class="mx-auto mb-3 flex items-center justify-center gap-3" aria-hidden="true">
+        <span class="h-px w-8 bg-signato-contraste/25"></span>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.26em] text-signato-contraste/70">
+          Proceso en 3 pasos
+        </span>
+        <span class="h-px w-8 bg-signato-contraste/25"></span>
       </div>
-      <h2 class="font-display mt-2.5 text-3xl font-medium leading-[1.06] text-signato-contraste sm:text-5xl">
-        Tu invitación lista en tres pasos
+      <h2 class="font-display text-3xl font-medium leading-[1.06] text-signato-contraste sm:text-5xl">
+        Cómo funciona
       </h2>
     </div>
 
-    <div data-reveal class="ruta-mapa relative mt-9 lg:mt-12">
-      <div class="pointer-events-none absolute inset-x-0 top-0 hidden h-12 lg:block" aria-hidden="true">
-        <svg class="h-full w-full" viewBox="0 0 1000 48" fill="none" preserveAspectRatio="none">
+    <div
+      data-reveal
+      data-ruta-mapa
+      class="ruta-mapa relative mt-10 lg:mt-14"
+    >
+      <!-- Camino horizontal en escritorio (geometría 1:1 medida entre centros reales de los 3 nodos) -->
+      <div
+        data-ruta-desk-wrap
+        class="pointer-events-none absolute inset-x-0 top-0 hidden h-12 lg:block"
+        aria-hidden="true"
+      >
+        <svg
+          data-ruta-desk-svg
+          class="h-full w-full overflow-visible"
+          viewBox="0 0 1104 48"
+          fill="none"
+        >
           <defs>
-            <linearGradient id="cs-ruta-desk" x1="15%" y1="0%" x2="85%" y2="0%">
-              <stop offset="0%" stop-color="#C6B4A6" stop-opacity="0.72" />
-              <stop offset="56%" stop-color="#C6B4A6" stop-opacity="0.78" />
-              <stop offset="100%" stop-color="#8BA888" stop-opacity="0.9" />
+            <linearGradient id="cs-ruta-desk" x1="12%" y1="0%" x2="88%" y2="0%">
+              <stop offset="0%" stop-color="#769673" />
+              <stop offset="50%" stop-color="#62855F" />
+              <stop offset="100%" stop-color="#4A6B47" />
             </linearGradient>
           </defs>
-          <path class="ruta-curva-trazo" d="M 157 24 C 258 4, 398 4, 500 24 C 602 44, 742 44, 843 24" stroke="url(#cs-ruta-desk)" stroke-width="1.15" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" />
+          <path
+            data-ruta-desk-guia
+            d={curvaDesktopBase}
+            stroke="#363E35"
+            stroke-opacity="0.22"
+            stroke-width="1.35"
+            stroke-dasharray="4 6"
+            stroke-linecap="round"
+          />
+          <path
+            data-ruta-desk-halo
+            class="ruta-trazo-anim"
+            d={curvaDesktopBase}
+            stroke="#8BA888"
+            stroke-opacity="0.42"
+            stroke-width="8.5"
+            stroke-linecap="round"
+          />
+          <path
+            data-ruta-desk-trazo
+            class="ruta-trazo-anim"
+            d={curvaDesktopBase}
+            stroke="url(#cs-ruta-desk)"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
         </svg>
-        <span class="ruta-estrella absolute top-[18.75%] left-[32.8%] -translate-x-1/2 -translate-y-1/2 text-signato-secundario" style="--st: 1">
-          <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d={estrellaD} /></svg>
+        <span
+          data-ruta-estrella="1"
+          data-ruta-desk-estrella="1"
+          data-activo="true"
+          class="ruta-estrella absolute top-[18.75%] left-[32.85%] -translate-x-1/2 -translate-y-1/2"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path class="ruta-estrella-path" d={estrellaD} />
+          </svg>
         </span>
-        <span class="ruta-estrella absolute top-[81.25%] left-[67.2%] -translate-x-1/2 -translate-y-1/2 text-signato-principal" style="--st: 2">
-          <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d={estrellaD} /></svg>
+        <span
+          data-ruta-estrella="2"
+          data-ruta-desk-estrella="2"
+          data-activo="true"
+          class="ruta-estrella absolute top-[81.25%] left-[67.15%] -translate-x-1/2 -translate-y-1/2"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path class="ruta-estrella-path" d={estrellaD} />
+          </svg>
         </span>
       </div>
 
       <ol class="relative z-10 mx-auto max-w-md lg:grid lg:max-w-none lg:grid-cols-3 lg:gap-8">
-        {PASOS_PROCESO.map((paso, idx) => (
-          <li style={`--st: ${idx}`} class="ruta-estacion">
-            <div class:list={[
-              'flex items-center lg:flex-col lg:items-center lg:gap-0 lg:text-center',
-              idx === 0 && 'gap-4',
-              idx === 1 && 'flex-row-reverse gap-4 text-right',
-              paso.destacado && 'flex-col text-center',
-            ]}>
+        {PASOS_PROCESO.map((paso, idx) => {
+          const curvaMovilBase =
+            idx === 0 ? 'M 1 2 C 1 46, 339 18, 339 62' : 'M 339 2 C 339 46, 170 18, 170 62';
+
+          return (
+            <li
+              style={`--st: ${idx}`}
+              data-ruta-estacion={String(idx)}
+              data-activo="true"
+              class="ruta-estacion"
+            >
               <div
                 class:list={[
-                  'relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full',
-                  paso.destacado ? 'ruta-nodo--destino' : idx === 0 ? 'glass-surface ruta-nodo ruta-nodo--uno' : 'glass-surface ruta-nodo',
+                  'flex items-center lg:flex-col lg:items-center lg:gap-0 lg:text-center',
+                  idx === 0 && 'gap-4',
+                  idx === 1 && 'flex-row-reverse gap-4 text-right',
+                  paso.destacado && 'flex-col text-center',
                 ]}
-                aria-hidden="true"
               >
-                {paso.icono === 'estilo' && (
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3.75" y="3.25" width="12.5" height="15.5" rx="2" />
-                    <path d="M16.25 6.75h2A1.75 1.75 0 0 1 20 8.5V19a1.75 1.75 0 0 1-1.75 1.75H9.5A1.75 1.75 0 0 1 7.75 19v-.25" />
-                    <path d="M7.25 8.25h5.5M7.25 11.5h5.5M7.25 14.75h3.25" />
-                  </svg>
-                )}
-                {paso.icono === 'datos' && (
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
-                    <circle cx="8.5" cy="9" r="1.3" />
-                    <path d="M3.5 16.2 9.2 11.4a1.3 1.3 0 0 1 1.75.08l2.55 2.55 2.15-2.05a1.3 1.3 0 0 1 1.8.04L20.5 15.2" />
-                  </svg>
-                )}
-                {paso.icono === 'enlace' && (
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20.5 3.5 10.25 13.75" />
-                    <path d="M20.5 3.5 14 20.5l-3.75-6.75L3.5 10 20.5 3.5Z" />
-                  </svg>
-                )}
-              </div>
-
-              <div class:list={[
-                'min-w-0 lg:mt-5 lg:w-auto lg:px-2 lg:py-0',
-                paso.destacado ? 'ruta-destino-card -mt-6 w-full rounded-[1.75rem] px-6 pt-9 pb-5' : 'flex-1',
-              ]}>
-                <div class:list={['flex items-center gap-2 lg:justify-center', idx === 1 && 'justify-end', paso.destacado && 'justify-center']}>
-                  {(idx === 1 || paso.destacado) && <span class="h-px w-4 bg-signato-secundario/75 lg:hidden" aria-hidden="true"></span>}
-                  <span class="font-display text-base italic leading-none tracking-wide text-signato-principal lg:text-lg">{paso.numero}</span>
-                  {(idx === 0 || paso.destacado) && <span class="h-px w-4 bg-signato-secundario/75 lg:hidden" aria-hidden="true"></span>}
-                </div>
-                <h3 class="font-display mt-0.5 text-[1.4rem] font-semibold leading-tight text-signato-contraste sm:text-2xl lg:mt-1">{paso.titulo}</h3>
-                <p class="mt-1 text-[13px] leading-relaxed text-signato-contraste/75 sm:text-sm lg:mx-auto lg:mt-1.5 lg:max-w-[26ch]">{paso.descripcion}</p>
-              </div>
-            </div>
-
-            {idx < 2 && (
-              <div class:list={['relative mx-6 h-14 lg:hidden', idx === 0 ? '-my-1.5' : '-mt-1.5 mb-1.5']} aria-hidden="true">
-                <svg class="h-full w-full overflow-visible" viewBox="0 0 1000 56" fill="none" preserveAspectRatio="none">
-                  <path
-                    class="ruta-curva-movil"
-                    style={`--cd: ${idx === 0 ? '90ms' : '240ms'}`}
-                    d={idx === 0 ? 'M 2 2 C 2 40, 998 16, 998 54' : 'M 998 2 C 998 40, 500 16, 500 54'}
-                    stroke={idx === 0 ? '#C6B4A6' : '#8BA888'}
-                    stroke-opacity={idx === 0 ? '0.78' : '0.84'}
-                    stroke-width="1.2"
-                    stroke-linecap="round"
-                    vector-effect="non-scaling-stroke"
-                    pathLength="1"
-                  />
-                </svg>
-                <span
-                  style={`--st: ${idx + 1}`}
-                  class:list={['ruta-estrella absolute top-1/2 -translate-x-1/2 -translate-y-1/2', idx === 0 ? 'left-1/2 text-signato-secundario' : 'left-3/4 text-signato-principal']}
+                <div
+                  data-ruta-nodo
+                  class:list={[
+                    'relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full',
+                    paso.destacado
+                      ? 'ruta-nodo--destino'
+                      : idx === 0
+                        ? 'ruta-nodo ruta-nodo--uno'
+                        : 'ruta-nodo',
+                  ]}
+                  aria-hidden="true"
                 >
-                  <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d={estrellaD} /></svg>
-                </span>
+                  {paso.icono === 'estilo' && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3.75" y="3.25" width="12.5" height="15.5" rx="2" />
+                      <path d="M16.25 6.75h2A1.75 1.75 0 0 1 20 8.5V19a1.75 1.75 0 0 1-1.75 1.75H9.5A1.75 1.75 0 0 1 7.75 19v-.25" />
+                      <path d="M7.25 8.25h5.5M7.25 11.5h5.5M7.25 14.75h3.25" />
+                    </svg>
+                  )}
+                  {paso.icono === 'datos' && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+                      <circle cx="8.5" cy="9" r="1.3" />
+                      <path d="M3.5 16.2 9.2 11.4a1.3 1.3 0 0 1 1.75.08l2.55 2.55 2.15-2.05a1.3 1.3 0 0 1 1.8.04L20.5 15.2" />
+                    </svg>
+                  )}
+                  {paso.icono === 'enlace' && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20.5 3.5 10.25 13.75" />
+                      <path d="M20.5 3.5 14 20.5l-3.75-6.75L3.5 10 20.5 3.5Z" />
+                    </svg>
+                  )}
+                </div>
+
+                <div
+                  class:list={[
+                    'ruta-estacion-texto min-w-0 lg:mt-5 lg:w-auto lg:px-2 lg:py-0',
+                    paso.destacado
+                      ? 'ruta-destino-card -mt-6 w-full rounded-[1.75rem] px-6 pt-9 pb-5'
+                      : 'flex-1',
+                  ]}
+                >
+                  <div
+                    class:list={[
+                      'flex items-center gap-2 lg:justify-center',
+                      idx === 1 && 'justify-end',
+                      paso.destacado && 'justify-center',
+                    ]}
+                  >
+                    {(idx === 1 || paso.destacado) && (
+                      <span class="h-px w-4 bg-signato-contraste/25 lg:hidden" aria-hidden="true"></span>
+                    )}
+                    <span class="ruta-paso-num font-display text-base italic leading-none tracking-wide lg:text-lg">
+                      {paso.numero}
+                    </span>
+                    {(idx === 0 || paso.destacado) && (
+                      <span class="h-px w-4 bg-signato-contraste/25 lg:hidden" aria-hidden="true"></span>
+                    )}
+                  </div>
+                  <h3 class="font-display mt-0.5 text-[1.4rem] font-semibold leading-tight text-signato-contraste sm:text-2xl lg:mt-1">
+                    {paso.titulo}
+                  </h3>
+                  <p class="mt-1 text-[13px] leading-relaxed text-signato-contraste/75 sm:text-sm lg:mx-auto lg:mt-1.5 lg:max-w-[26ch]">
+                    {paso.descripcion}
+                  </p>
+                </div>
               </div>
-            )}
-          </li>
-        ))}
+
+              {idx < 2 && (
+                <div
+                  data-ruta-movil-wrap={String(idx)}
+                  class:list={[
+                    'relative mx-6 h-16 lg:hidden',
+                    idx === 0 ? '-my-1' : '-mt-1 mb-1.5',
+                  ]}
+                  aria-hidden="true"
+                >
+                  <svg
+                    data-ruta-movil-svg
+                    class="h-full w-full overflow-visible"
+                    viewBox="0 0 340 64"
+                    fill="none"
+                  >
+                    <path
+                      data-ruta-movil-guia
+                      d={curvaMovilBase}
+                      stroke="#363E35"
+                      stroke-opacity="0.22"
+                      stroke-width="1.35"
+                      stroke-dasharray="4 6"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      data-ruta-movil-halo
+                      class="ruta-trazo-anim"
+                      d={curvaMovilBase}
+                      stroke="#8BA888"
+                      stroke-opacity="0.4"
+                      stroke-width="7.5"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      data-ruta-movil-trazo
+                      class="ruta-trazo-anim"
+                      d={curvaMovilBase}
+                      stroke={idx === 0 ? '#6A8D67' : '#4E704B'}
+                      stroke-width="2.3"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span
+                    data-ruta-estrella={String(idx + 1)}
+                    data-activo="true"
+                    class:list={[
+                      'ruta-estrella absolute top-1/2 -translate-x-1/2 -translate-y-1/2',
+                      idx === 0 ? 'left-1/2' : 'left-3/4',
+                    ]}
+                  >
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                      <path class="ruta-estrella-path" d={estrellaD} />
+                    </svg>
+                  </span>
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ol>
     </div>
   </div>
+
+  <BordeRasgado posicion="inferior" />
 </section>
+
+<script>
+  const mapa = document.querySelector<HTMLElement>('[data-ruta-mapa]');
+  const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (mapa) {
+    const estaciones = Array.from(
+      mapa.querySelectorAll<HTMLElement>('[data-ruta-estacion]'),
+    );
+    const nodos = Array.from(
+      mapa.querySelectorAll<HTMLElement>('[data-ruta-nodo]'),
+    );
+    const estrellas1 = Array.from(
+      mapa.querySelectorAll<HTMLElement>('[data-ruta-estrella="1"]'),
+    );
+    const estrellas2 = Array.from(
+      mapa.querySelectorAll<HTMLElement>('[data-ruta-estrella="2"]'),
+    );
+
+    const deskWrap = mapa.querySelector<HTMLElement>('[data-ruta-desk-wrap]');
+    const deskSvg = mapa.querySelector<SVGSVGElement>('[data-ruta-desk-svg]');
+    const deskGuia = mapa.querySelector<SVGPathElement>('[data-ruta-desk-guia]');
+    const deskHalo = mapa.querySelector<SVGPathElement>('[data-ruta-desk-halo]');
+    const deskTrazo = mapa.querySelector<SVGPathElement>('[data-ruta-desk-trazo]');
+    const deskEstrella1 = mapa.querySelector<HTMLElement>('[data-ruta-desk-estrella="1"]');
+    const deskEstrella2 = mapa.querySelector<HTMLElement>('[data-ruta-desk-estrella="2"]');
+
+    const movilWraps = Array.from(
+      mapa.querySelectorAll<HTMLElement>('[data-ruta-movil-wrap]'),
+    ).map((wrap, idx) => ({
+      idx,
+      wrap,
+      svg: wrap.querySelector<SVGSVGElement>('[data-ruta-movil-svg]'),
+      guia: wrap.querySelector<SVGPathElement>('[data-ruta-movil-guia]'),
+      halo: wrap.querySelector<SVGPathElement>('[data-ruta-movil-halo]'),
+      trazo: wrap.querySelector<SVGPathElement>('[data-ruta-movil-trazo]'),
+      largo: 0,
+    }));
+
+    let largoDesk = 0;
+    let rafId = 0;
+
+    // Sincroniza coordenadas 1:1 en píxeles reales para que el trazo llegue exacto al centro del nodo 03
+    const sincronizarGeometria = () => {
+      if (window.innerWidth >= 1024 && deskWrap && deskSvg && nodos.length >= 3) {
+        const cajaWrap = deskWrap.getBoundingClientRect();
+        const w = Math.max(320, Math.round(cajaWrap.width));
+        const h = Math.max(40, Math.round(cajaWrap.height || 48));
+        const cy = h / 2;
+
+        const centrosX = nodos.slice(0, 3).map((nodo) => {
+          const c = nodo.getBoundingClientRect();
+          return c.left - cajaWrap.left + c.width / 2;
+        });
+
+        const [x1, x2, x3] = centrosX;
+        const dx1 = x2 - x1;
+        const dx2 = x3 - x2;
+        const yAlta = Math.max(3, cy - 20);
+        const yBaja = Math.min(h - 3, cy + 20);
+
+        const d = `M ${x1.toFixed(1)} ${cy.toFixed(1)} C ${(x1 + dx1 * 0.32).toFixed(1)} ${yAlta.toFixed(1)}, ${(x2 - dx1 * 0.32).toFixed(1)} ${yAlta.toFixed(1)}, ${x2.toFixed(1)} ${cy.toFixed(1)} C ${(x2 + dx2 * 0.32).toFixed(1)} ${yBaja.toFixed(1)}, ${(x3 - dx2 * 0.32).toFixed(1)} ${yBaja.toFixed(1)}, ${x3.toFixed(1)} ${cy.toFixed(1)}`;
+
+        deskSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        deskGuia?.setAttribute('d', d);
+        deskHalo?.setAttribute('d', d);
+        deskTrazo?.setAttribute('d', d);
+
+        // Posición exacta de cada estrella sobre el vértice de la curva Bezier (t = 0.5)
+        const yEstrella1 = 0.25 * cy + 0.75 * yAlta;
+        const yEstrella2 = 0.25 * cy + 0.75 * yBaja;
+        if (deskEstrella1) {
+          deskEstrella1.style.left = `${((x1 + x2) / 2).toFixed(1)}px`;
+          deskEstrella1.style.top = `${yEstrella1.toFixed(1)}px`;
+        }
+        if (deskEstrella2) {
+          deskEstrella2.style.left = `${((x2 + x3) / 2).toFixed(1)}px`;
+          deskEstrella2.style.top = `${yEstrella2.toFixed(1)}px`;
+        }
+
+        largoDesk = deskTrazo ? deskTrazo.getTotalLength() : 0;
+        if (largoDesk > 0) {
+          const dash = `${largoDesk.toFixed(2)}`;
+          if (deskTrazo) deskTrazo.style.strokeDasharray = dash;
+          if (deskHalo) deskHalo.style.strokeDasharray = dash;
+        }
+      } else {
+        for (const item of movilWraps) {
+          const caja = item.wrap.getBoundingClientRect();
+          const w = Math.max(120, Math.round(caja.width));
+          const h = Math.max(40, Math.round(caja.height || 64));
+          const d =
+            item.idx === 0
+              ? `M 1 2 C 1 ${(h * 0.72).toFixed(1)}, ${w - 1} ${(h * 0.28).toFixed(1)}, ${w - 1} ${h - 2}`
+              : `M ${w - 1} 2 C ${w - 1} ${(h * 0.72).toFixed(1)}, ${(w / 2).toFixed(1)} ${(h * 0.28).toFixed(1)}, ${(w / 2).toFixed(1)} ${h - 2}`;
+
+          item.svg?.setAttribute('viewBox', `0 0 ${w} ${h}`);
+          item.guia?.setAttribute('d', d);
+          item.halo?.setAttribute('d', d);
+          item.trazo?.setAttribute('d', d);
+
+          item.largo = item.trazo ? item.trazo.getTotalLength() : 0;
+          if (item.largo > 0) {
+            const dash = `${item.largo.toFixed(2)}`;
+            if (item.trazo) item.trazo.style.strokeDasharray = dash;
+            if (item.halo) item.halo.style.strokeDasharray = dash;
+          }
+        }
+      }
+    };
+
+    const fijarActivo = (elementos: HTMLElement[], activo: boolean) => {
+      const valor = activo ? 'true' : 'false';
+      for (const el of elementos) {
+        if (el.dataset.activo !== valor) {
+          el.dataset.activo = valor;
+        }
+      }
+    };
+
+    const aplicarTrazo = (
+      trazo: SVGPathElement | null,
+      halo: SVGPathElement | null,
+      largo: number,
+      progreso: number,
+    ) => {
+      if (largo <= 0) return;
+      const offset = `${(largo * (1 - progreso)).toFixed(2)}`;
+      if (trazo) trazo.style.strokeDashoffset = offset;
+      if (halo) halo.style.strokeDashoffset = offset;
+    };
+
+    const actualizarCamino = () => {
+      rafId = 0;
+      if (reducirMovimiento) {
+        aplicarTrazo(deskTrazo, deskHalo, largoDesk, 1);
+        for (const item of movilWraps) {
+          aplicarTrazo(item.trazo, item.halo, item.largo, 1);
+        }
+        estaciones.forEach((est) => (est.dataset.activo = 'true'));
+        fijarActivo(estrellas1, true);
+        fijarActivo(estrellas2, true);
+        return;
+      }
+
+      const rect = mapa.getBoundingClientRect();
+      const altoVentana = window.innerHeight || document.documentElement.clientHeight;
+      const alFinal =
+        window.scrollY + altoVentana >= document.documentElement.scrollHeight - 24;
+
+      let progreso = 0;
+      if (alFinal) {
+        progreso = 1;
+      } else if (window.innerWidth >= 1024) {
+        // Completa el 100% justo cuando la sección queda centrada cómodamente en pantalla
+        const inicio = altoVentana * 0.88;
+        const fin = altoVentana * 0.52;
+        const recorrido = Math.max(180, inicio - fin);
+        progreso = (inicio - rect.top) / recorrido;
+      } else {
+        const pivote = altoVentana * 0.7;
+        const recorrido = Math.max(150, rect.height - 76);
+        progreso = (pivote - (rect.top + 20)) / recorrido;
+      }
+
+      const p = Math.min(1, Math.max(0, progreso));
+
+      if (window.innerWidth >= 1024) {
+        if (largoDesk === 0) sincronizarGeometria();
+        aplicarTrazo(deskTrazo, deskHalo, largoDesk, p);
+      } else {
+        if (movilWraps[0] && movilWraps[0].largo === 0) sincronizarGeometria();
+        const m0 = Math.min(1, Math.max(0, p * 2));
+        const m1 = Math.min(1, Math.max(0, (p - 0.5) * 2));
+        if (movilWraps[0]) {
+          aplicarTrazo(movilWraps[0].trazo, movilWraps[0].halo, movilWraps[0].largo, m0);
+        }
+        if (movilWraps[1]) {
+          aplicarTrazo(movilWraps[1].trazo, movilWraps[1].halo, movilWraps[1].largo, m1);
+        }
+      }
+
+      if (estaciones[0]) estaciones[0].dataset.activo = p >= 0.02 ? 'true' : 'false';
+      fijarActivo(estrellas1, p >= 0.25);
+      if (estaciones[1]) estaciones[1].dataset.activo = p >= 0.5 ? 'true' : 'false';
+      fijarActivo(estrellas2, p >= 0.75);
+      if (estaciones[2]) estaciones[2].dataset.activo = p >= 0.95 ? 'true' : 'false';
+    };
+
+    const programar = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(actualizarCamino);
+    };
+
+    const recalcular = () => {
+      sincronizarGeometria();
+      actualizarCamino();
+    };
+
+    sincronizarGeometria();
+    actualizarCamino();
+
+    window.addEventListener('scroll', programar, { passive: true });
+    window.addEventListener('resize', recalcular, { passive: true });
+    window.addEventListener('pageshow', recalcular);
+    window.addEventListener('load', recalcular, { once: true });
+  }
+</script>

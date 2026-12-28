@@ -76,7 +76,7 @@ const capasAtmosfera = [
 
 <section
   id="inicio"
-  class="hero-bosque velo-scope relative flex min-h-[100svh] flex-col justify-between pt-20 pb-6 text-signato-lienzo sm:pt-24 sm:pb-8"
+  class="hero-bosque velo-scope relative flex min-h-[100svh] flex-col justify-between pt-[4.5rem] pb-6 text-signato-lienzo sm:pt-24 sm:pb-8"
 >
   <!-- Atmósfera orgánica en el fondo: velos suaves y planos de profundidad al hacer scroll -->
   <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
@@ -96,12 +96,12 @@ const capasAtmosfera = [
     ))}
   </div>
 
-  <!-- Contenido principal centrado en móvil y en 2 columnas en PC -->
-  <div class="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-4 sm:px-6 lg:py-8">
-    <div class="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-12">
+  <!-- Contenido principal: texto + iPhone 3D integrados en el Hero tanto en celular como en PC -->
+  <div class="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-3 sm:px-6 lg:py-8">
+    <div class="grid w-full items-center gap-7 sm:gap-9 lg:grid-cols-12 lg:gap-12">
       <div class="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
         <h1
-          class="cs-enter font-display max-w-xl text-[2.45rem] font-medium leading-[1.03] tracking-[-0.01em] text-signato-lienzo sm:text-5xl lg:max-w-none lg:text-[4.2rem]"
+          class="cs-enter font-display max-w-xl text-[2.15rem] font-medium leading-[1.04] tracking-[-0.01em] text-signato-lienzo sm:text-5xl lg:max-w-none lg:text-[4.2rem]"
           style="--i: 0"
         >
           Invitaciones digitales para{' '}
@@ -110,21 +110,21 @@ const capasAtmosfera = [
         </h1>
 
         <p
-          class="cs-enter mt-4 max-w-md text-[15px] leading-relaxed text-signato-lienzo/80 sm:mt-5 sm:max-w-lg sm:text-base"
+          class="cs-enter mt-3 max-w-md text-[14.5px] leading-relaxed text-signato-lienzo/80 sm:mt-5 sm:max-w-lg sm:text-base"
           style="--i: 1"
         >
-          Diseño editorial pensado para abrir al instante desde WhatsApp, con envíos ilimitados y pago único sin mensualidades.
+          Pensadas para celular y listas para compartir por WhatsApp.
         </p>
 
         <div
-          class="cs-enter mt-7 flex w-full flex-col items-center gap-4 sm:mt-8 sm:w-auto sm:flex-row sm:items-center sm:gap-7"
+          class="cs-enter mt-5 flex w-full flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:mt-8 sm:w-auto sm:gap-7 lg:justify-start"
           style="--i: 2"
         >
           <a
             href="#muestras"
-            class="hero-cta-primary group relative mx-auto inline-flex min-h-[48px] w-auto items-center justify-center gap-2.5 overflow-hidden isolate rounded-full px-7 py-3 text-[14.5px] font-medium tracking-[0.015em] active:scale-[0.98] sm:text-[15px] lg:mx-0"
+            class="hero-cta-primary group relative inline-flex min-h-[44px] w-auto items-center justify-center gap-2 overflow-hidden isolate rounded-full px-6 py-2.5 text-[14px] font-medium tracking-[0.015em] active:scale-[0.98] sm:min-h-[48px] sm:gap-2.5 sm:px-7 sm:py-3 sm:text-[15px]"
           >
-            <span class="relative z-10">Ver muestras en vivo</span>
+            <span class="relative z-10">Ver muestras</span>
             <svg
               class="hero-cta-flecha relative z-10 h-4 w-4 shrink-0"
               viewBox="0 0 24 24"
@@ -141,7 +141,7 @@ const capasAtmosfera = [
             href={enlaceCotizar}
             target={usaWhatsapp ? '_blank' : undefined}
             rel={usaWhatsapp ? 'noopener noreferrer' : undefined}
-            class="group inline-flex min-h-[44px] items-center justify-center px-1 text-[14px] font-normal tracking-[0.02em] text-signato-lienzo/90 transition-colors duration-300 hover:text-signato-lienzo"
+            class="group inline-flex min-h-[44px] items-center justify-center px-1 text-[13.5px] font-normal tracking-[0.02em] text-signato-lienzo/90 transition-colors duration-300 hover:text-signato-lienzo sm:text-[14px]"
           >
             <span class="inline-flex items-center gap-1.5 border-b border-signato-secundario/60 pb-1 transition-colors duration-300 group-hover:border-signato-lienzo">
               <span>{etiquetaCotizar}</span>
@@ -160,15 +160,15 @@ const capasAtmosfera = [
         </div>
       </div>
 
-      <!-- Vista previa en cristal oscuro para escritorio -->
-      <div class="cs-enter hidden lg:col-span-5 lg:block" style="--i: 2">
+      <!-- iPhone 3D integrado directamente en el Hero verde (móvil y escritorio) -->
+      <div class="cs-enter lg:col-span-5" style="--i: 2">
         <HeroMockup sobreOscuro={true} />
       </div>
     </div>
   </div>
 
   <!-- Barra inferior compacta en cristal limpio + flecha para bajar -->
-  <div class="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center gap-3 px-4 sm:px-6">
+  <div class="relative z-10 mx-auto mt-4 flex w-full max-w-6xl flex-col items-center gap-3 px-4 sm:px-6 lg:mt-0">
     <dl
       class="cs-enter glass-dark-sutil grid w-full max-w-md grid-cols-3 divide-x divide-signato-lienzo/15 rounded-xl px-2 py-2.5 text-center sm:max-w-lg sm:py-3"
       style="--i: 3"
@@ -200,34 +200,15 @@ const capasAtmosfera = [
     </dl>
 
     <a
-      href="#vista-previa"
-      aria-label="Deslizar a la vista previa interactiva"
-      class="cs-flecha-bajar inline-flex h-8 w-8 items-center justify-center rounded-full text-signato-lienzo/70 transition-colors hover:text-signato-lienzo lg:hidden"
-    >
-      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-        <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </a>
-
-    <a
       href="#muestras"
       aria-label="Explorar muestras interactivas"
-      class="cs-flecha-bajar hidden h-8 w-8 items-center justify-center rounded-full text-signato-lienzo/70 transition-colors hover:text-signato-lienzo lg:inline-flex"
+      class="cs-flecha-bajar inline-flex h-8 w-8 items-center justify-center rounded-full text-signato-lienzo/70 transition-colors hover:text-signato-lienzo"
     >
       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
         <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </a>
   </div>
-</section>
-
-<!-- En móvil el mockup aparece limpio justo al bajar del Hero a pantalla completa -->
-<section
-  id="vista-previa"
-  aria-label="Vista previa interactiva en celular"
-  class="bg-signato-lienzo px-4 py-14 sm:py-16 lg:hidden"
->
-  <HeroMockup />
 </section>
 
 <script>

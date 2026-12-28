@@ -44,8 +44,8 @@ export function obtenerEnlaceCotizacion(paquete?: string): string {
 export function obtenerEtiquetaCtaCotizar(paquete?: string): string {
   if (paquete) {
     return esWhatsappActivo()
-      ? `Cotizar ${paquete} por WhatsApp`
-      : `Solicitar paquete ${paquete}`;
+      ? `Cotizar ${paquete}`
+      : `Elegir ${paquete}`;
   }
 
   return esWhatsappActivo() ? 'Cotizar por WhatsApp' : 'Cotizar mi evento';

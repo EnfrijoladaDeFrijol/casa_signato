@@ -23,7 +23,7 @@ Todas las invitaciones se renderizan desde un **único orquestador** (`src/compo
   - Cuenta regresiva en tiempo real (días, horas, minutos, segundos).
   - Ubicaciones interactivas (Ceremonia y Recepción) con botones directos a Google Maps.
   - Confirmación básica por botón de WhatsApp (`https://wa.me/` con mensaje pre-llenado codificado).
-- **🥇 ORO — $449 MXN ⭐** *(El más vendido — XV Años y Bodas)*
+- **🥇 ORO — $499 MXN ⭐** *(El más vendido — XV Años y Bodas)*
   - Todo lo de Plata, más:
   - Reproductor flotante de música de fondo (Play/Pause con audio ligero).
   - Galería fotográfica optimizada en WebP (**hasta 6 fotos**).

@@ -57,7 +57,7 @@ const PALABRAS_PAQUETE = new Set([
   'oro',
   'diamante',
   '349',
-  '449',
+  '499',
   '749',
 ]);
 

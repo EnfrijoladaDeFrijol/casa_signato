@@ -33,19 +33,12 @@ const muestraInicial = muestrasConMeta[indiceInicial] ?? muestrasConMeta[0];
 
   <div class="relative mx-auto w-full min-w-0 max-w-6xl px-4 sm:px-6">
     <div data-reveal class="mx-auto max-w-xl text-center">
-      <div class="flex items-center justify-center gap-3">
-        <span class="h-px w-6 bg-signato-secundario" aria-hidden="true"></span>
-        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-signato-principal">
-          Catálogo interactivo
-        </p>
-        <span class="h-px w-6 bg-signato-secundario" aria-hidden="true"></span>
-      </div>
-      <h2 class="font-display mt-2.5 text-4xl font-medium leading-[1.05] text-signato-contraste sm:text-5xl">
-        Diseños vivos en tu celular
+      <h2 class="font-display text-4xl font-medium leading-[1.05] text-signato-contraste sm:text-5xl">
+        Muestras en vivo
       </h2>
     </div>
 
-    <div data-reveal style="--rv: 1" class="mt-7 flex flex-col items-center gap-3">
+    <div data-reveal style="--rv: 1" class="mt-7 flex justify-center">
       <div role="tablist" aria-label="Filtrar muestras por categoría" class="glass-surface inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-full p-1">
         <button type="button" role="tab" aria-selected="true" data-filtro-cat="todas" class="muestras-tab cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-colors">
           Todas
@@ -56,16 +49,6 @@ const muestraInicial = muestrasConMeta[indiceInicial] ?? muestrasConMeta[0];
           </button>
         ))}
       </div>
-
-      <button type="button" data-toggle-preview aria-pressed="false" class="glass-surface inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-signato-contraste/80 transition-colors hover:text-signato-contraste">
-        <svg data-icon-pause class="h-3.5 w-3.5 text-signato-principal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path d="M9 6v12M15 6v12" stroke-linecap="round" />
-        </svg>
-        <svg data-icon-play class="hidden h-3.5 w-3.5 text-signato-principal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path d="M8 6.5v11l9-5.5-9-5.5Z" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <span>Vista previa</span>
-      </button>
     </div>
   </div>
 
@@ -108,7 +91,7 @@ const muestraInicial = muestrasConMeta[indiceInicial] ?? muestrasConMeta[0];
         {muestraInicial.etiquetaSingular} · Paquete {muestraInicial.nombrePlan}
       </p>
       <a href={muestraInicial.ruta} data-cta-link class="mt-4 inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-signato-contraste px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-signato-lienzo transition-colors hover:bg-signato-principal active:scale-[0.98]">
-        <span>Abrir muestra con animaciones</span>
+        <span>Abrir muestra</span>
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>

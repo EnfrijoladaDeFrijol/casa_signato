@@ -17,19 +17,19 @@ export const PASOS_PROCESO: PasoProceso[] = [
   {
     numero: '01',
     titulo: 'Elige tu estilo',
-    descripcion: 'Explora las muestras y elige tu paquete.',
+    descripcion: 'Escoge diseño y paquete.',
     icono: 'estilo',
   },
   {
     numero: '02',
     titulo: 'Envía tus datos',
-    descripcion: 'Mándanos fotos, horarios y música en minutos.',
+    descripcion: 'Mándanos fotos, horarios y música.',
     icono: 'datos',
   },
   {
     numero: '03',
     titulo: 'Comparte tu enlace',
-    descripcion: 'Lista en 24 a 72 hrs para WhatsApp.',
+    descripcion: 'Lista en 24–72 hrs para WhatsApp.',
     icono: 'enlace',
     destacado: true,
   },
@@ -39,31 +39,31 @@ export const PREGUNTAS_FRECUENTES: PreguntaFrecuente[] = [
   {
     pregunta: '¿Cuántas personas pueden abrir mi invitación?',
     respuesta:
-      'Todas las que necesites. Tu enlace tiene envíos y visitas ilimitadas para compartir por WhatsApp, mensaje o correo sin costo adicional por invitado.',
+      'Ilimitadas. Compártela por WhatsApp, mensaje o correo sin costo extra.',
   },
   {
-    pregunta: '¿En cuánto tiempo entregan mi invitación lista?',
+    pregunta: '¿En cuánto tiempo la entregan?',
     respuesta:
-      'Entre 24 y 72 horas hábiles a partir de que recibimos tus textos, ubicaciones y fotografías finales.',
+      'De 24 a 72 horas hábiles tras recibir tus textos y fotos.',
   },
   {
-    pregunta: '¿Puedo agregar una función de otro paquete sin cambiar de nivel?',
+    pregunta: '¿Puedo sumar funciones de otro paquete?',
     respuesta:
-      'Sí. Puedes contratar el paquete Plata u Oro y sumar módulos individuales —como pase digital de boletos, música o confirmación en formulario— con un ajuste accesible.',
+      'Sí. Agrega música, boletos o formulario a Plata u Oro con un ajuste.',
   },
   {
-    pregunta: '¿Cómo confirman asistencia mis invitados?',
+    pregunta: '¿Cómo confirman asistencia?',
     respuesta:
-      'En Plata y Oro confirman con un toque por WhatsApp mediante un mensaje ya redactado. En Diamante (o como extra) incluimos confirmación en línea conectada a tu hoja de control en vivo.',
+      'Por WhatsApp en Plata y Oro. En Diamante, con formulario conectado a tu lista en vivo.',
   },
   {
-    pregunta: '¿Qué pasa si cambia un horario o dirección después de enviarla?',
+    pregunta: '¿Qué pasa si cambia un horario o lugar?',
     respuesta:
-      'Actualizamos el dato en tu mismo enlace sin necesidad de reenviar una invitación nueva. Quien vuelva a abrirlo verá la información corregida al momento.',
+      'Lo actualizamos en el mismo enlace, sin reenviar nada.',
   },
   {
-    pregunta: '¿Cuánto tiempo permanece activa la invitación y cómo se paga?',
+    pregunta: '¿Cuánto dura activa y cómo se paga?',
     respuesta:
-      'Es un pago único por transferencia bancaria en México y tu invitación permanece disponible antes, durante y hasta 30 días después de tu celebración.',
+      'Pago único por transferencia en México. Activa hasta 30 días después del evento.',
   },
 ];

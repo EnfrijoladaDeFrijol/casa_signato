@@ -5,197 +5,227 @@ interface Props {
   sobreOscuro?: boolean;
 }
 
-const { sobreOscuro = false } = Astro.props;
+const { sobreOscuro = true } = Astro.props;
 const hrefDemo = '/xv-anos/sofia-xv?pases=4';
 const fechaObjetivoDemo = obtenerFechaObjetivoISO('2027-09-18', '18:00');
+const capasChasis = [1, 2, 3, 4, 5];
 ---
 
-<div class="relative mx-auto w-full max-w-[308px] pb-4 sm:max-w-[328px]">
-  <div class="mb-2.5 flex items-center justify-center gap-2.5" aria-hidden="true">
-    <span
-      class:list={[
-        'h-px w-5',
-        sobreOscuro ? 'bg-signato-lienzo/30' : 'bg-signato-secundario/70',
-      ]}
-    ></span>
-    <span
-      class:list={[
-        'text-[10px] font-medium uppercase tracking-[0.22em]',
-        sobreOscuro ? 'text-signato-lienzo/70' : 'text-signato-contraste/60',
-      ]}
-    >
-      Vista previa interactiva
-    </span>
-    <span
-      class:list={[
-        'h-px w-5',
-        sobreOscuro ? 'bg-signato-lienzo/30' : 'bg-signato-secundario/70',
-      ]}
-    ></span>
-  </div>
+<div
+  data-hero-phone-stage
+  class:list={[
+    'hero-phone-stage relative mx-auto w-full max-w-[210px] py-1.5 select-none sm:max-w-[238px] lg:max-w-[258px] lg:py-2',
+    sobreOscuro ? 'hero-phone-stage--oscuro' : 'hero-phone-stage--claro',
+  ]}
+>
+  <!-- Halo atmosférico posterior para despegar el titanio del fondo verde bosque -->
+  <div class="hero-phone-halo pointer-events-none" aria-hidden="true"></div>
 
-  <a
-    href={hrefDemo}
-    aria-label="Abrir muestra interactiva de XV Años de Sofía Ramírez con pase de 4 boletos"
-    class:list={[
-      'group block rounded-[2.5rem] p-2.5 transition-transform duration-300 hover:-translate-y-1 active:scale-[0.98]',
-      sobreOscuro
-        ? 'glass-dark'
-        : 'glass-surface border border-signato-contraste/15',
-    ]}
-  >
+  <!-- Sombra elíptica de contacto en la base -->
+  <div class="hero-phone-sombra-piso pointer-events-none" aria-hidden="true"></div>
+
+  <div data-hero-phone-rig class="hero-phone-rig">
+    <!-- Extrusión 3D real: 5 placas de titanio escalonadas en Z + botón lateral físico -->
+    {capasChasis.map((capa) => (
+      <span
+        class="hero-phone-chasis-capa pointer-events-none"
+        style={`--capa: ${capa};`}
+        aria-hidden="true"
+      ></span>
+    ))}
+    <span class="hero-phone-boton-lat pointer-events-none" aria-hidden="true"></span>
+
+    <!-- Cara frontal del iPhone (translateZ 0) -->
+    <a
+      href={hrefDemo}
+      aria-label="Ver invitación interactiva de XV Años de Sofía Ramírez"
+      class="hero-phone-frontal group relative block w-full rounded-[2.35rem] p-[7px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signato-principal sm:rounded-[2.65rem] sm:p-[8px]"
+    >
+      <div class="hero-phone-pantalla relative aspect-[9/18.6] w-full overflow-hidden rounded-[1.92rem] sm:aspect-[9/19] sm:rounded-[2.15rem]">
+        <img
+          src="/demos/xv-portada.webp"
+          alt="Portada editorial de los XV años de Sofía Ramírez"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          draggable="false"
+          class="hero-phone-foto absolute inset-0 h-full w-full object-cover object-[center_18%]"
+        />
+
+        <!-- Velos editoriales: despejan el rostro arriba y abrazan la tipografía abajo -->
+        <div class="hero-phone-velo-sup pointer-events-none absolute inset-x-0 top-0 h-[25%]" aria-hidden="true"></div>
+        <div class="hero-phone-velo-inf pointer-events-none absolute inset-x-0 bottom-0 h-[56%]" aria-hidden="true"></div>
+
+        <!-- Reflejo diagonal de cristal templado -->
+        <div class="hero-phone-reflejo pointer-events-none absolute inset-0 z-20" aria-hidden="true"></div>
+
+        <!-- Interfaz interna de la pantalla -->
+        <div class="relative z-10 flex h-full flex-col justify-between px-3 pt-2 pb-2 text-[#F7F6F2] sm:px-3.5 sm:pt-2.5 sm:pb-2.5">
+          <!-- Barra de estado iOS + Dynamic Island + subtítulo superior -->
+          <div>
+            <div class="flex items-center justify-between px-0.5 text-[9px] font-semibold tracking-tight text-[#F7F6F2]/92 sm:text-[9.5px]" aria-hidden="true">
+              <span class="tabular-nums">9:41</span>
+              <span class="hero-phone-isla relative flex h-[16px] w-[58px] items-center justify-end rounded-full pr-1.5 sm:h-[18px] sm:w-[68px] sm:pr-2">
+                <span class="hero-phone-lente h-1.5 w-1.5 rounded-full sm:h-2 sm:w-2"></span>
+              </span>
+              <span class="flex items-center gap-1 text-[#F7F6F2]/90 sm:gap-1.5">
+                <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M4 18v-2m5 2v-5m5 5V9m5 9V5" stroke-linecap="round" />
+                </svg>
+                <svg class="h-3 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="2.5" y="7" width="16.5" height="10" rx="2.5" />
+                  <path d="M21.5 10.5v3" stroke-linecap="round" />
+                  <path d="M6 10.5h9.5v3H6z" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+            </div>
+
+            <p class="mt-2 text-center text-[8px] font-semibold uppercase tracking-[0.26em] text-[#F7F6F2]/88 drop-shadow-sm sm:mt-2.5 sm:text-[8.5px] sm:tracking-[0.28em]">
+              Mis XV Años
+            </p>
+          </div>
+
+          <!-- Bloque inferior: Protagonista, fecha y cuenta regresiva 100% despejada -->
+          <div>
+            <div class="text-center">
+              <p class="font-display text-[1.64rem] font-medium italic leading-[0.96] text-[#F7F6F2] drop-shadow-sm transition-transform duration-500 group-hover:scale-[1.02] sm:text-[1.95rem]">
+                Sofía Ramírez
+              </p>
+              <span class="mx-auto mt-1.5 block h-px w-8 bg-[#F7F6F2]/45 sm:mt-2 sm:w-9" aria-hidden="true"></span>
+              <p class="mt-1.5 text-[7.8px] font-medium uppercase tracking-[0.18em] text-[#F7F6F2]/86 sm:text-[8.5px] sm:tracking-[0.2em]">
+                18 · Septiembre · 2027
+              </p>
+              <p class="mt-0.5 text-[7.5px] tracking-[0.14em] text-[#F7F6F2]/68 sm:text-[8px]">
+                Guadalajara, Jal.
+              </p>
+            </div>
+
+            <!-- Contador en tiempo real (las 4 celdas totalmente libres y visibles) -->
+            <div
+              class="mt-2.5 mb-7 grid grid-cols-4 gap-1 sm:mb-8"
+              data-mockup-contador
+              data-fecha-objetivo={fechaObjetivoDemo}
+            >
+              <div class="hero-phone-celda min-w-0 rounded-lg px-0.5 py-1.5 text-center sm:px-1">
+                <p data-mc="dias" class="font-display whitespace-nowrap text-[13px] font-semibold leading-none tabular-nums text-[#F7F6F2] sm:text-sm">
+                  264
+                </p>
+                <p class="mt-0.5 truncate text-[7px] font-medium uppercase tracking-[0.06em] text-[#F7F6F2]/72 sm:text-[7.5px]">
+                  Días
+                </p>
+              </div>
+              <div class="hero-phone-celda min-w-0 rounded-lg px-0.5 py-1.5 text-center sm:px-1">
+                <p data-mc="horas" class="font-display whitespace-nowrap text-[13px] font-semibold leading-none tabular-nums text-[#F7F6F2] sm:text-sm">
+                  08
+                </p>
+                <p class="mt-0.5 truncate text-[7px] font-medium uppercase tracking-[0.06em] text-[#F7F6F2]/72 sm:text-[7.5px]">
+                  Hrs
+                </p>
+              </div>
+              <div class="hero-phone-celda min-w-0 rounded-lg px-0.5 py-1.5 text-center sm:px-1">
+                <p data-mc="minutos" class="font-display whitespace-nowrap text-[13px] font-semibold leading-none tabular-nums text-[#F7F6F2] sm:text-sm">
+                  45
+                </p>
+                <p class="mt-0.5 truncate text-[7px] font-medium uppercase tracking-[0.06em] text-[#F7F6F2]/72 sm:text-[7.5px]">
+                  Min
+                </p>
+              </div>
+              <div class="hero-phone-celda min-w-0 rounded-lg px-0.5 py-1.5 text-center sm:px-1">
+                <p data-mc="segundos" class="font-display whitespace-nowrap text-[13px] font-semibold leading-none tabular-nums text-[#C9DFC7] sm:text-sm">
+                  30
+                </p>
+                <p class="mt-0.5 truncate text-[7px] font-medium uppercase tracking-[0.06em] text-[#F7F6F2]/72 sm:text-[7.5px]">
+                  Seg
+                </p>
+              </div>
+            </div>
+
+            <span class="mx-auto block h-[3px] w-16 rounded-full bg-[#F7F6F2]/38 sm:w-20" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Cápsula espacial 1 (plano Z frontal izquierdo): Música de fondo -->
     <div
       class:list={[
-        'mx-auto mb-2 h-1 w-10 rounded-full',
-        sobreOscuro ? 'bg-signato-lienzo/30' : 'bg-signato-contraste/15',
+        'hero-phone-chip hero-phone-chip--musica pointer-events-none absolute top-[17%] -left-5 flex items-center gap-1.5 rounded-2xl px-2.5 py-1.5 sm:-left-7 sm:gap-2',
+        sobreOscuro ? 'hero-phone-chip--oscuro' : 'hero-phone-chip--claro',
       ]}
       aria-hidden="true"
-    ></div>
-
-    <div class="overflow-hidden rounded-[1.85rem] border border-[#86494A]/20 bg-[#FBF6F2] px-3.5 pt-5 pb-4 sm:px-4">
-      <div class="relative mx-auto overflow-hidden rounded-t-[9rem] rounded-b-2xl border border-[#86494A]/35 bg-[#F5EAE4] px-4 pt-8 pb-6 text-center sm:px-5 sm:pt-9 sm:pb-7">
-        <div
-          class="pointer-events-none absolute inset-2 rounded-t-[8.5rem] rounded-b-xl border border-[#86494A]/20"
-          aria-hidden="true"
-        ></div>
-
-        <p class="relative text-[10px] font-semibold uppercase tracking-[0.28em] text-[#86494A]">
-          Mis XV Años
-        </p>
-
-        <p class="font-display relative mt-3 text-[2.75rem] font-medium leading-[0.95] text-[#3B2B2B] transition-transform duration-500 group-hover:scale-[1.02] sm:text-[2.85rem]">
-          Sofía
-        </p>
-        <p class="font-display relative italic text-2xl leading-tight text-[#86494A]">
-          Ramírez
-        </p>
-
-        <div class="relative mx-auto my-3.5 h-px w-12 bg-[#86494A]/45 sm:my-4" aria-hidden="true"></div>
-
-        <p class="relative text-[10px] font-semibold uppercase tracking-[0.2em] text-[#3B2B2B]/80">
-          18 · Septiembre · 2027
-        </p>
-        <p class="relative mt-1 text-[11px] text-[#3B2B2B]/65">
-          Guadalajara, Jal.
-        </p>
-      </div>
-
-      <div
-        class="mt-3.5 grid grid-cols-4 gap-1.5"
-        data-mockup-contador
-        data-fecha-objetivo={fechaObjetivoDemo}
+    >
+      <span class="inline-flex h-3 items-end gap-[2px]">
+        <span
+          class:list={[
+            'cs-eq-bar h-2 w-[2px] rounded-full',
+            sobreOscuro ? 'bg-[#A9C4A6]' : 'bg-signato-principal',
+          ]}
+          style="--eq-dur: 1.15s; --eq-delay: 0s;"
+        ></span>
+        <span
+          class:list={[
+            'cs-eq-bar h-3 w-[2px] rounded-full',
+            sobreOscuro ? 'bg-[#A9C4A6]' : 'bg-signato-principal',
+          ]}
+          style="--eq-dur: 0.95s; --eq-delay: 0.25s;"
+        ></span>
+        <span
+          class:list={[
+            'cs-eq-bar h-1.5 w-[2px] rounded-full',
+            sobreOscuro ? 'bg-[#A9C4A6]' : 'bg-signato-principal',
+          ]}
+          style="--eq-dur: 1.3s; --eq-delay: 0.5s;"
+        ></span>
+      </span>
+      <span
+        class:list={[
+          'text-[10px] font-medium tracking-wide whitespace-nowrap sm:text-[10.5px]',
+          sobreOscuro ? 'text-signato-lienzo/95' : 'text-signato-contraste',
+        ]}
       >
-        <div class="min-w-0 rounded-xl border border-[#86494A]/15 bg-white/75 px-1 py-2 text-center">
-          <p data-mc="dias" class="font-display whitespace-nowrap text-base font-semibold leading-none tabular-nums text-[#3B2B2B] sm:text-lg">
-            298
-          </p>
-          <p class="mt-1 truncate text-[8.5px] font-medium uppercase tracking-[0.06em] text-[#3B2B2B]/65 sm:text-[9px]">
-            Días
-          </p>
-        </div>
-        <div class="min-w-0 rounded-xl border border-[#86494A]/15 bg-white/75 px-1 py-2 text-center">
-          <p data-mc="horas" class="font-display whitespace-nowrap text-base font-semibold leading-none tabular-nums text-[#3B2B2B] sm:text-lg">
-            08
-          </p>
-          <p class="mt-1 truncate text-[8.5px] font-medium uppercase tracking-[0.06em] text-[#3B2B2B]/65 sm:text-[9px]">
-            Hrs
-          </p>
-        </div>
-        <div class="min-w-0 rounded-xl border border-[#86494A]/15 bg-white/75 px-1 py-2 text-center">
-          <p data-mc="minutos" class="font-display whitespace-nowrap text-base font-semibold leading-none tabular-nums text-[#3B2B2B] sm:text-lg">
-            45
-          </p>
-          <p class="mt-1 truncate text-[8.5px] font-medium uppercase tracking-[0.06em] text-[#3B2B2B]/65 sm:text-[9px]">
-            Min
-          </p>
-        </div>
-        <div class="min-w-0 rounded-xl border border-[#86494A]/15 bg-white/75 px-1 py-2 text-center">
-          <p data-mc="segundos" class="font-display whitespace-nowrap text-base font-semibold leading-none tabular-nums text-[#86494A] sm:text-lg">
-            30
-          </p>
-          <p class="mt-1 truncate text-[8.5px] font-medium uppercase tracking-[0.06em] text-[#3B2B2B]/65 sm:text-[9px]">
-            Seg
-          </p>
-        </div>
-      </div>
-
-      <div class="mt-3.5 flex items-center justify-between border-t border-[#86494A]/18 pt-3 text-xs font-semibold text-[#3B2B2B]">
-        <span>Abrir muestra en vivo</span>
-        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#86494A] text-[#FBF6F2] transition-transform group-hover:translate-x-0.5">
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </span>
-      </div>
+        A Thousand Years
+      </span>
     </div>
-  </a>
 
-  <div
-    class:list={[
-      'cs-float pointer-events-none absolute right-2 bottom-0 flex items-center gap-2.5 rounded-2xl px-3 py-1.5 sm:-right-4',
-      sobreOscuro ? 'glass-dark' : 'glass-surface',
-    ]}
-  >
-    <span class="inline-flex h-3.5 items-end gap-[2px]" aria-hidden="true">
-      <span
-        class:list={[
-          'cs-eq-bar h-2.5 w-[2px] rounded-full',
-          sobreOscuro ? 'bg-[#A9C4A6]' : 'bg-signato-principal',
-        ]}
-        style="--eq-dur: 1.15s; --eq-delay: 0s;"
-      ></span>
-      <span
-        class:list={[
-          'cs-eq-bar h-3.5 w-[2px] rounded-full',
-          sobreOscuro ? 'bg-[#A9C4A6]' : 'bg-signato-principal',
-        ]}
-        style="--eq-dur: 0.95s; --eq-delay: 0.25s;"
-      ></span>
-      <span
-        class:list={[
-          'cs-eq-bar h-2 w-[2px] rounded-full',
-          sobreOscuro ? 'bg-[#A9C4A6]' : 'bg-signato-principal',
-        ]}
-        style="--eq-dur: 1.3s; --eq-delay: 0.5s;"
-      ></span>
-    </span>
-    <span
+    <!-- Cápsula espacial 2 (plano Z frontal inferior derecho, debajo del contador): Confirmar asistencia -->
+    <div
       class:list={[
-        'h-3 w-px',
-        sobreOscuro ? 'bg-signato-lienzo/25' : 'bg-signato-secundario/60',
+        'hero-phone-chip hero-phone-chip--rsvp pointer-events-none absolute -right-5 bottom-2.5 flex items-center gap-1.5 rounded-2xl px-2.5 py-1.5 sm:-right-7 sm:bottom-3 sm:px-3',
+        sobreOscuro ? 'hero-phone-chip--oscuro' : 'hero-phone-chip--claro',
       ]}
       aria-hidden="true"
-    ></span>
-    <span class="inline-flex items-center gap-1.5">
+    >
       <svg
         class:list={[
-          'h-3.5 w-3.5',
+          'h-3.5 w-3.5 shrink-0',
           sobreOscuro ? 'text-[#A9C4A6]' : 'text-signato-principal',
         ]}
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        stroke-width="1.5"
-        aria-hidden="true"
+        stroke-width="1.7"
       >
-        <path d="M4 9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9Z" />
-        <path d="M13 7v10" stroke-dasharray="2 2" stroke-linecap="round" />
+        <circle cx="12" cy="12" r="8.5" stroke-opacity="0.55" />
+        <path d="m8.75 12.25 2.2 2.2 4.4-4.5" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
       <span
         class:list={[
-          'text-[11px] font-semibold tracking-wide',
+          'text-[10px] font-semibold tracking-wide whitespace-nowrap sm:text-[11px]',
           sobreOscuro ? 'text-signato-lienzo' : 'text-signato-contraste',
         ]}
       >
-        Pase · 4 lugares
+        Confirmar asistencia
       </span>
-    </span>
+    </div>
   </div>
 </div>
 
 <script>
-  const mockupContadores = document.querySelectorAll<HTMLElement>('[data-mockup-contador]');
   const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const soportaHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // 1. Cuenta regresiva en tiempo real
+  const mockupContadores = document.querySelectorAll<HTMLElement>('[data-mockup-contador]');
 
   mockupContadores.forEach((contenedor) => {
     const objetivoTexto = contenedor.dataset.fechaObjetivo;
@@ -244,4 +274,64 @@ const fechaObjetivoDemo = obtenerFechaObjetivoISO('2027-09-18', '18:00');
       }, 1000);
     }
   });
+
+  // 2. Inclinación 3D suave al cursor con retorno amortiguado al ángulo de estudio
+  if (!reducirMovimiento && soportaHover) {
+    const escenarios = document.querySelectorAll<HTMLElement>('[data-hero-phone-stage]');
+
+    escenarios.forEach((escenario) => {
+      const rig = escenario.querySelector<HTMLElement>('[data-hero-phone-rig]');
+      if (!rig) return;
+
+      const BASE_RX = 4.8;
+      const BASE_RY = -15.5;
+      let objRx = BASE_RX;
+      let objRy = BASE_RY;
+      let objGx = 0;
+      let actRx = BASE_RX;
+      let actRy = BASE_RY;
+      let actGx = 0;
+      let rafId = 0;
+
+      const animar = () => {
+        actRx += (objRx - actRx) * 0.12;
+        actRy += (objRy - actRy) * 0.12;
+        actGx += (objGx - actGx) * 0.12;
+
+        rig.style.setProperty('--p-rx', `${actRx.toFixed(2)}deg`);
+        rig.style.setProperty('--p-ry', `${actRy.toFixed(2)}deg`);
+        rig.style.setProperty('--p-gx', `${actGx.toFixed(1)}%`);
+
+        const quieto =
+          Math.abs(objRx - actRx) < 0.03 &&
+          Math.abs(objRy - actRy) < 0.03 &&
+          Math.abs(objGx - actGx) < 0.08;
+
+        rafId = quieto ? 0 : window.requestAnimationFrame(animar);
+      };
+
+      const impulsar = () => {
+        if (!rafId) rafId = window.requestAnimationFrame(animar);
+      };
+
+      escenario.addEventListener('pointermove', (ev) => {
+        const caja = escenario.getBoundingClientRect();
+        if (caja.width <= 0 || caja.height <= 0) return;
+        const nx = ((ev.clientX - caja.left) / caja.width - 0.5) * 2;
+        const ny = ((ev.clientY - caja.top) / caja.height - 0.5) * 2;
+
+        objRy = BASE_RY + nx * 6.5;
+        objRx = BASE_RX - ny * 4.5;
+        objGx = nx * 14;
+        impulsar();
+      });
+
+      escenario.addEventListener('pointerleave', () => {
+        objRx = BASE_RX;
+        objRy = BASE_RY;
+        objGx = 0;
+        impulsar();
+      });
+    });
+  }
 </script>

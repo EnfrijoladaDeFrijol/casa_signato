@@ -9,13 +9,7 @@ interface Props {
   nombreDemo?: string;
 }
 
-const { tema, modulos, tieneSobre = false, nombreDemo } = Astro.props;
-const etiquetas: Record<string, string> = {
-  clasico: 'CLÁSICO',
-  'xv-editorial': 'EDITORIAL',
-  base: 'ESENCIAL',
-};
-const etiqueta = etiquetas[tema] ?? tema.toUpperCase();
+const { modulos, tieneSobre = false, nombreDemo } = Astro.props;
 const enlace = obtenerEnlaceCotizacion();
 
 const tieneMusica = Boolean(modulos?.musica);
@@ -29,7 +23,7 @@ const tieneMusica = Boolean(modulos?.musica);
   <div class="relative mx-auto flex h-full w-full max-w-3xl items-center justify-between gap-2 px-3 sm:px-5">
     <a
       href="/#muestras"
-      class="demo-topbar__volver inline-flex min-h-9 items-center gap-1 rounded-full px-2 text-[11px] font-semibold uppercase tracking-[0.16em]"
+      class="demo-topbar__volver inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full px-2 text-[11px] font-semibold uppercase tracking-[0.16em]"
     >
       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M14.5 6.5 9 12l5.5 5.5" />
@@ -37,45 +31,57 @@ const tieneMusica = Boolean(modulos?.musica);
       Volver
     </a>
 
-    <button
-      type="button"
-      data-guia-boton
-      aria-expanded="false"
-      aria-controls="demo-onboarding"
-      aria-label={nombreDemo ? `Ver guía rápida de ${nombreDemo}` : 'Ver guía rápida de la demo'}
-      class="demo-topbar__guia inline-flex min-h-8 items-center gap-2 rounded-full px-3 text-[10px] font-semibold uppercase tracking-[0.26em]"
-    >
-      <span class="demo-topbar__guia-texto">Guía</span>
-      <span class="demo-topbar__tema hidden sm:inline" aria-hidden="true">· {etiqueta}</span>
-    </button>
-
     <a
       href={enlace}
       target={esWhatsappActivo() ? '_blank' : undefined}
       rel={esWhatsappActivo() ? 'noopener noreferrer' : undefined}
-      class="demo-topbar__cta inline-flex h-8 items-center rounded-full px-4 text-[10px] font-semibold uppercase tracking-[0.14em]"
+      class="demo-topbar__cta inline-flex h-8 shrink-0 items-center rounded-full px-3.5 text-[10px] font-semibold uppercase tracking-[0.14em] sm:px-4"
     >
       Quiero una así
     </a>
   </div>
 </div>
 
-<!-- Velo suave de una sola vez (pointer-events-none para permitir scroll inmediato al primer deslizamiento) -->
+<!-- Botón discreto "?" exclusivo para móvil, ubicado abajo junto al botón de colores -->
+<button
+  type="button"
+  data-ayuda-boton
+  aria-expanded="false"
+  aria-controls="demo-onboarding"
+  aria-label={nombreDemo ? `Mostrar indicaciones de ${nombreDemo}` : 'Mostrar indicaciones interactivas'}
+  class="demo-ayuda-btn fixed bottom-[1.375rem] left-[4.1rem] z-[38] flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-soft)] backdrop-blur-md active:scale-95 sm:hidden"
+>
+  <svg
+    class="h-4 w-4"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M9.4 9a2.8 2.8 0 0 1 5.3 1c0 1.9-2.7 2.4-2.7 4.2" />
+    <circle cx="12" cy="17.6" r="0.6" fill="currentColor" stroke="none" />
+  </svg>
+</button>
+
+<!-- Velo suave exclusivo para móvil (pointer-events-none para permitir scroll inmediato) -->
 <div
   data-onboarding-velo
   aria-hidden="true"
-  class="demo-velo pointer-events-none fixed inset-0 z-[39]"
+  class="demo-velo pointer-events-none fixed inset-0 z-[39] sm:hidden"
 />
 
-<!-- Guía minimalista de una sola vez: gesto de deslizar + texto sencillo de colores y música -->
+<!-- Indicaciones interactivas exclusivas para móvil (sin texto de guía) -->
 <div
   id="demo-onboarding"
   data-onboarding-capa
   role="dialog"
   aria-modal="false"
   aria-hidden="true"
-  aria-label="Indicaciones de colores, música y desplazamiento"
-  class="demo-capa pointer-events-none fixed inset-0 z-[41] flex flex-col justify-between px-4 pb-[4.25rem] pt-14 sm:px-6 sm:pb-[4.75rem]"
+  aria-label="Indicaciones de desplazamiento, colores y música"
+  class="demo-capa pointer-events-none fixed inset-0 z-[41] flex flex-col justify-between px-4 pb-[4.25rem] pt-14 sm:hidden"
 >
   <div class="demo-capa__centro my-auto flex items-center justify-center" aria-hidden="true">
     <div class="demo-scroll">
@@ -124,9 +130,9 @@ const tieneMusica = Boolean(modulos?.musica);
       type="button"
       data-onboarding-colores
       tabindex="-1"
-      class="demo-senal flex max-w-[8.5rem] flex-col items-start rounded-2xl text-left sm:max-w-[11rem]"
+      class="demo-senal flex max-w-[8.5rem] flex-col items-start rounded-2xl text-left"
     >
-      <span class="text-[0.875rem] font-medium leading-[1.35] text-[var(--ink)] sm:text-[0.9375rem]">
+      <span class="text-[0.875rem] font-medium leading-[1.35] text-[var(--ink)]">
         Cambia aquí los colores
       </span>
 
@@ -152,9 +158,9 @@ const tieneMusica = Boolean(modulos?.musica);
           type="button"
           data-onboarding-musica
           tabindex="-1"
-          class="demo-senal ml-auto flex max-w-[8.5rem] flex-col items-end rounded-2xl text-right sm:max-w-[11rem]"
+          class="demo-senal ml-auto flex max-w-[8.5rem] flex-col items-end rounded-2xl text-right"
         >
-          <span class="text-[0.875rem] font-medium leading-[1.35] text-[var(--ink)] sm:text-[0.9375rem]">
+          <span class="text-[0.875rem] font-medium leading-[1.35] text-[var(--ink)]">
             Pon o pausa la música
           </span>
 
@@ -187,35 +193,32 @@ const tieneMusica = Boolean(modulos?.musica);
   .demo-topbar__volver {
     color: var(--ink);
   }
-  .demo-topbar__tema {
-    color: var(--ink-muted);
-  }
-  .demo-topbar__guia {
-    color: var(--ink);
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .demo-topbar__guia-texto {
-    padding-bottom: 2px;
-    border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
-  }
-  .demo-topbar__guia[aria-expanded='true'] .demo-topbar__guia-texto {
-    border-bottom-color: var(--accent);
-  }
-  @media (hover: hover) {
-    .demo-topbar__guia:hover .demo-topbar__guia-texto {
-      border-bottom-color: var(--accent);
-    }
-  }
   .demo-topbar__cta {
     background-color: var(--ink);
     color: var(--bg);
     text-decoration: none;
     touch-action: manipulation;
   }
+
+  .demo-ayuda-btn {
+    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+    color: var(--ink-muted);
+    box-shadow: 0 8px 20px -14px color-mix(in srgb, var(--ink) 32%, transparent);
+    opacity: 1;
+    transition:
+      opacity 0.25s var(--ease),
+      transform 0.2s var(--ease);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .demo-ayuda-btn[aria-expanded='true'] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
   .demo-topbar__volver:focus-visible,
   .demo-topbar__cta:focus-visible,
-  .demo-topbar__guia:focus-visible,
+  .demo-ayuda-btn:focus-visible,
   .demo-senal:focus-visible {
     outline: 1.5px solid var(--accent);
     outline-offset: 2px;
@@ -238,7 +241,7 @@ const tieneMusica = Boolean(modulos?.musica);
     transition-delay: 0s;
   }
 
-  /* Capa minimalista: solo opacity y transform */
+  /* Capa minimalista móvil: solo opacity y transform */
   .demo-capa {
     opacity: 0;
     visibility: hidden;
@@ -313,7 +316,6 @@ const tieneMusica = Boolean(modulos?.musica);
   }
   .demo-scroll__mano {
     position: absolute;
-    /* Punta del índice (37.5%, 12.4%) alineada al eje central de la pista */
     left: calc(50% - 0.94rem);
     top: 2.3rem;
     width: 2.5rem;
@@ -399,6 +401,15 @@ const tieneMusica = Boolean(modulos?.musica);
     }
   }
 
+  /* En computadora (>= 640px) no existe ni el botón ? ni las indicaciones */
+  @media (min-width: 640px) {
+    .demo-ayuda-btn,
+    .demo-velo,
+    .demo-capa {
+      display: none !important;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .demo-velo,
     .demo-capa,
@@ -425,34 +436,18 @@ const tieneMusica = Boolean(modulos?.musica);
 
 <script>
   const barra = document.querySelector<HTMLElement>('[data-demo-topbar]');
+  const btnAyuda = document.querySelector<HTMLButtonElement>('[data-ayuda-boton]');
   const velo = document.querySelector<HTMLElement>('[data-onboarding-velo]');
   const capa = document.querySelector<HTMLElement>('[data-onboarding-capa]');
 
   if (barra && velo && capa) {
-    const btnGuia = barra.querySelector<HTMLButtonElement>('[data-guia-boton]');
     const btnColores = capa.querySelector<HTMLButtonElement>('[data-onboarding-colores]');
     const btnMusica = capa.querySelector<HTMLButtonElement>('[data-onboarding-musica]');
-
-    const CLAVE_UNICA = 'signato:guia-demo-unica';
+    const consultaMovil = window.matchMedia('(max-width: 639px)');
     let scrollInicial = 0;
 
+    const esMovil = () => consultaMovil.matches;
     const estaActiva = () => capa.dataset.activo === 'true';
-
-    const yaVista = () => {
-      try {
-        return window.sessionStorage.getItem(CLAVE_UNICA) === '1';
-      } catch {
-        return false;
-      }
-    };
-
-    const marcarVista = () => {
-      try {
-        window.sessionStorage.setItem(CLAVE_UNICA, '1');
-      } catch {
-        /* Sin almacenamiento disponible */
-      }
-    };
 
     const actualizarTabIndex = (activa: boolean) => {
       const valor = activa ? 0 : -1;
@@ -469,14 +464,14 @@ const tieneMusica = Boolean(modulos?.musica);
     };
 
     function mostrarGuia(activa: boolean) {
+      if (activa && !esMovil()) return;
       velo.dataset.activo = activa ? 'true' : 'false';
       capa.dataset.activo = activa ? 'true' : 'false';
       capa.setAttribute('aria-hidden', activa ? 'false' : 'true');
-      btnGuia?.setAttribute('aria-expanded', activa ? 'true' : 'false');
+      btnAyuda?.setAttribute('aria-expanded', activa ? 'true' : 'false');
       actualizarTabIndex(activa);
 
       if (activa) {
-        marcarVista();
         scrollInicial = window.scrollY;
         window.addEventListener('scroll', alDesplazar, { passive: true });
         window.addEventListener('wheel', alRuedaODeslizar, { passive: true });
@@ -488,9 +483,13 @@ const tieneMusica = Boolean(modulos?.musica);
       }
     }
 
-    btnGuia?.addEventListener('click', () => {
+    consultaMovil.addEventListener('change', (evento) => {
+      if (!evento.matches && estaActiva()) mostrarGuia(false);
+    });
+
+    btnAyuda?.addEventListener('click', () => {
       mostrarGuia(!estaActiva());
-      btnGuia.blur();
+      btnAyuda.blur();
     });
 
     btnColores?.addEventListener('click', () => {
@@ -503,7 +502,6 @@ const tieneMusica = Boolean(modulos?.musica);
       document.querySelector<HTMLElement>('[data-musica-boton]')?.click();
     });
 
-    // Cierra al tocar cualquier punto fuera de la barra superior o controles reales, evitando clics accidentales debajo del velo
     document.addEventListener(
       'click',
       (evento) => {
@@ -513,6 +511,7 @@ const tieneMusica = Boolean(modulos?.musica);
         if (
           capa.contains(objetivo) ||
           barra.contains(objetivo) ||
+          btnAyuda?.contains(objetivo) ||
           objetivo.closest('[data-demo-switcher], [data-musica-widget]')
         ) {
           if (objetivo.closest('[data-demo-switcher], [data-musica-widget]')) {
@@ -533,8 +532,9 @@ const tieneMusica = Boolean(modulos?.musica);
       }
     });
 
-    const mostrarUnaVez = () => {
-      if (yaVista() || estaActiva()) return;
+    // Siempre se muestra al abrir la invitación únicamente en dispositivos móviles
+    const mostrarEnMovil = () => {
+      if (!esMovil() || estaActiva()) return;
       mostrarGuia(true);
     };
 
@@ -542,11 +542,11 @@ const tieneMusica = Boolean(modulos?.musica);
     if (barra.dataset.tieneSobre === 'true' && sello && !sello.hidden) {
       window.addEventListener(
         'signato:sobre-abierto',
-        () => window.setTimeout(mostrarUnaVez, 380),
+        () => window.setTimeout(mostrarEnMovil, 380),
         { once: true },
       );
     } else {
-      window.setTimeout(mostrarUnaVez, 650);
+      window.setTimeout(mostrarEnMovil, 550);
     }
   }
 </script>

@@ -4,9 +4,6 @@ export function iniciarMuestrasCarrusel(raiz: HTMLElement): void {
   const tabs = Array.from(raiz.querySelectorAll<HTMLButtonElement>('[data-filtro-cat]'));
   const btnPrev = raiz.querySelector<HTMLButtonElement>('[data-carrusel-prev]');
   const btnNext = raiz.querySelector<HTMLButtonElement>('[data-carrusel-next]');
-  const btnPreview = raiz.querySelector<HTMLButtonElement>('[data-toggle-preview]');
-  const iconoPausa = raiz.querySelector<SVGElement>('[data-icon-pause]');
-  const iconoPlay = raiz.querySelector<SVGElement>('[data-icon-play]');
   const ctaTitulo = raiz.querySelector<HTMLElement>('[data-cta-titulo]');
   const ctaMeta = raiz.querySelector<HTMLElement>('[data-cta-meta]');
   const ctaLink = raiz.querySelector<HTMLAnchorElement>('[data-cta-link]');
@@ -112,13 +109,6 @@ export function iniciarMuestrasCarrusel(raiz: HTMLElement): void {
     });
   };
 
-  const actualizarEstadoPreview = (pausado: boolean): void => {
-    raiz.dataset.previewPaused = pausado ? 'true' : 'false';
-    btnPreview?.setAttribute('aria-pressed', pausado ? 'true' : 'false');
-    iconoPausa?.classList.toggle('hidden', pausado);
-    iconoPlay?.classList.toggle('hidden', !pausado);
-  };
-
   pista.addEventListener(
     'scroll',
     () => {
@@ -162,13 +152,6 @@ export function iniciarMuestrasCarrusel(raiz: HTMLElement): void {
     const indice = activo ? visibles.indexOf(activo) : 0;
     if (indice < visibles.length - 1) irASlide(visibles[indice + 1], true);
   });
-
-  btnPreview?.addEventListener('click', () => {
-    const pausado = raiz.dataset.previewPaused === 'true';
-    actualizarEstadoPreview(!pausado);
-  });
-
-  actualizarEstadoPreview(reducirMovimiento);
 
   const visiblesIniciales = obtenerVisibles();
   const inicial = visiblesIniciales[visiblesIniciales.length >= 3 ? 1 : 0] ?? visiblesIniciales[0];
