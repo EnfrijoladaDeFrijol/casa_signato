@@ -69,66 +69,25 @@ const ogImagen = new URL('/marca/logo-color.png', Astro.site).href;
         elementos.forEach((el) => el.classList.add('is-visible'));
       } else if (elementos.length > 0) {
         const pendientes = new Set<HTMLElement>(elementos);
-        let rafPendiente = false;
-        let observador: IntersectionObserver | null = null;
 
-        const desconectar = () => {
-          observador?.disconnect();
-          observador = null;
-          window.removeEventListener('scroll', programar);
-          window.removeEventListener('resize', programar);
-          window.removeEventListener('pageshow', revisar);
-        };
-
-        const revelar = (el: HTMLElement) => {
-          if (!pendientes.has(el)) return;
-          el.classList.add('is-visible');
-          pendientes.delete(el);
-          observador?.unobserve(el);
-          if (pendientes.size === 0) desconectar();
-        };
-
-        const revisar = () => {
-          rafPendiente = false;
-          if (pendientes.size === 0) return;
-          const alto = window.innerHeight || document.documentElement.clientHeight;
-          const alFinal =
-            window.scrollY + alto >= document.documentElement.scrollHeight - 48;
-
-          for (const el of Array.from(pendientes)) {
-            if (alFinal || el.getBoundingClientRect().top <= alto + 60) {
-              revelar(el);
-            }
-          }
-        };
-
-        const programar = () => {
-          if (rafPendiente || pendientes.size === 0) return;
-          rafPendiente = true;
-          window.requestAnimationFrame(revisar);
-        };
-
-        observador = new IntersectionObserver(
+        const observador = new IntersectionObserver(
           (entradas) => {
-            const alto =
-              window.innerHeight || document.documentElement.clientHeight;
             for (const entrada of entradas) {
-              if (
-                entrada.isIntersecting ||
-                entrada.boundingClientRect.top <= alto + 60
-              ) {
-                revelar(entrada.target as HTMLElement);
+              if (entrada.isIntersecting) {
+                const el = entrada.target as HTMLElement;
+                el.classList.add('is-visible');
+                pendientes.delete(el);
+                observador.unobserve(el);
               }
             }
+            if (pendientes.size === 0) {
+              observador.disconnect();
+            }
           },
-          { threshold: 0, rootMargin: '0px 0px 60px 0px' },
+          { threshold: 0, rootMargin: '0px 0px 48px 0px' },
         );
 
-        pendientes.forEach((el) => observador?.observe(el));
-        window.addEventListener('scroll', programar, { passive: true });
-        window.addEventListener('resize', programar, { passive: true });
-        window.addEventListener('pageshow', revisar);
-        revisar();
+        pendientes.forEach((el) => observador.observe(el));
       }
 
       const aviso = document.getElementById('marca-aviso');

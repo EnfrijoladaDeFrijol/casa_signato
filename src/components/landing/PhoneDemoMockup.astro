@@ -30,7 +30,8 @@ const esBoda = demo.categoria === 'bodas';
     <img
       src={demo.fotoPortada}
       alt={demo.fotoPortadaAlt ?? demo.titulo}
-      loading={indice < 3 ? 'eager' : 'lazy'}
+      loading={indice === 1 ? 'eager' : 'lazy'}
+      fetchpriority="low"
       decoding="async"
       draggable="false"
       style={demo.fotoPosicion ? `object-position: ${demo.fotoPosicion}` : undefined}

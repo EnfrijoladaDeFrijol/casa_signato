@@ -14,18 +14,36 @@ export function iniciarMuestrasCarrusel(raiz: HTMLElement): void {
   let activo: HTMLElement | null = null;
   let rafId = 0;
 
-  const obtenerVisibles = (): HTMLElement[] =>
-    slides.filter((slide) => !slide.hidden);
+  // Geometría en caché para evitar lecturas de layout (offsetLeft/offsetWidth) en cada frame de scroll táctil
+  let visiblesCache: HTMLElement[] = [];
+  let centrosCache: number[] = [];
+  let mitadPistaCache = 0;
+  let maxScrollCache = 0;
+
+  const medirGeometria = (): void => {
+    visiblesCache = slides.filter((slide) => !slide.hidden);
+    const anchoPista = pista.clientWidth;
+    mitadPistaCache = anchoPista / 2;
+    maxScrollCache = Math.max(0, pista.scrollWidth - anchoPista);
+    centrosCache = visiblesCache.map(
+      (slide) => slide.offsetLeft + slide.offsetWidth / 2,
+    );
+  };
 
   const calcularScrollCentro = (slide: HTMLElement): number => {
+    const idx = visiblesCache.indexOf(slide);
+    if (idx !== -1 && mitadPistaCache > 0) {
+      const destino = centrosCache[idx] - mitadPistaCache;
+      return Math.max(0, Math.min(maxScrollCache, destino));
+    }
     const maxScroll = Math.max(0, pista.scrollWidth - pista.clientWidth);
     const destino = slide.offsetLeft - (pista.clientWidth - slide.offsetWidth) / 2;
     return Math.max(0, Math.min(maxScroll, destino));
   };
 
-  const sincronizarFlechas = (visibles: HTMLElement[]): void => {
-    const mostrar = visibles.length > 1;
-    const indice = activo ? visibles.indexOf(activo) : 0;
+  const sincronizarFlechas = (): void => {
+    const mostrar = visiblesCache.length > 1;
+    const indice = activo ? visiblesCache.indexOf(activo) : 0;
 
     if (btnPrev) {
       btnPrev.hidden = !mostrar;
@@ -33,43 +51,44 @@ export function iniciarMuestrasCarrusel(raiz: HTMLElement): void {
     }
     if (btnNext) {
       btnNext.hidden = !mostrar;
-      btnNext.disabled = indice >= visibles.length - 1;
+      btnNext.disabled = indice >= visiblesCache.length - 1;
     }
   };
 
   const aplicarActivo = (candidato: HTMLElement | null): void => {
-    const visibles = obtenerVisibles();
     if (!candidato || candidato.hidden) {
-      candidato = visibles[0] ?? null;
+      candidato = visiblesCache[0] ?? null;
     }
     if (!candidato) return;
 
-    activo = candidato;
-    for (const slide of slides) {
-      slide.dataset.active = slide === candidato ? 'true' : 'false';
+    if (activo && activo !== candidato) {
+      activo.dataset.active = 'false';
     }
+    if (candidato.dataset.active !== 'true') {
+      candidato.dataset.active = 'true';
+    }
+    activo = candidato;
 
     if (ctaTitulo) ctaTitulo.textContent = candidato.dataset.titulo ?? '';
     if (ctaMeta) ctaMeta.textContent = candidato.dataset.meta ?? '';
     if (ctaLink && candidato.dataset.href) ctaLink.href = candidato.dataset.href;
 
-    sincronizarFlechas(visibles);
+    sincronizarFlechas();
   };
 
   const detectarSlideCentral = (): HTMLElement | null => {
-    const visibles = obtenerVisibles();
-    if (visibles.length === 0) return null;
+    const total = visiblesCache.length;
+    if (total === 0) return null;
 
-    const centroPista = pista.scrollLeft + pista.clientWidth / 2;
-    let masCercano = visibles[0];
+    const centroPista = pista.scrollLeft + mitadPistaCache;
+    let masCercano = visiblesCache[0];
     let menorDistancia = Infinity;
 
-    for (const slide of visibles) {
-      const centroSlide = slide.offsetLeft + slide.offsetWidth / 2;
-      const distancia = Math.abs(centroSlide - centroPista);
+    for (let i = 0; i < total; i++) {
+      const distancia = Math.abs(centrosCache[i] - centroPista);
       if (distancia < menorDistancia) {
         menorDistancia = distancia;
-        masCercano = slide;
+        masCercano = visiblesCache[i];
       }
     }
 
@@ -95,16 +114,19 @@ export function iniciarMuestrasCarrusel(raiz: HTMLElement): void {
     for (const slide of slides) {
       const coincide = categoria === 'todas' || slide.dataset.categoria === categoria;
       slide.hidden = !coincide;
+      slide.dataset.active = 'false';
     }
+    activo = null;
 
-    const visibles = obtenerVisibles();
-    const indiceDestino = visibles.length >= 3 ? 1 : 0;
-    const objetivo = visibles[indiceDestino] ?? visibles[0];
+    medirGeometria();
+    const indiceDestino = visiblesCache.length >= 3 ? 1 : 0;
+    const objetivo = visiblesCache[indiceDestino] ?? visiblesCache[0];
     if (!objetivo) return;
 
     aplicarActivo(objetivo);
     pista.scrollLeft = calcularScrollCentro(objetivo);
     window.requestAnimationFrame(() => {
+      medirGeometria();
       pista.scrollLeft = calcularScrollCentro(objetivo);
     });
   };
@@ -124,6 +146,15 @@ export function iniciarMuestrasCarrusel(raiz: HTMLElement): void {
     { passive: true },
   );
 
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => {
+      medirGeometria();
+    });
+    ro.observe(pista);
+  } else {
+    window.addEventListener('resize', medirGeometria, { passive: true });
+  }
+
   slides.forEach((slide) => {
     const enlace = slide.querySelector<HTMLAnchorElement>('[data-phone-link]');
     enlace?.addEventListener('click', (evento) => {
@@ -142,19 +173,21 @@ export function iniciarMuestrasCarrusel(raiz: HTMLElement): void {
   });
 
   btnPrev?.addEventListener('click', () => {
-    const visibles = obtenerVisibles();
-    const indice = activo ? visibles.indexOf(activo) : 0;
-    if (indice > 0) irASlide(visibles[indice - 1], true);
+    const indice = activo ? visiblesCache.indexOf(activo) : 0;
+    if (indice > 0) irASlide(visiblesCache[indice - 1], true);
   });
 
   btnNext?.addEventListener('click', () => {
-    const visibles = obtenerVisibles();
-    const indice = activo ? visibles.indexOf(activo) : 0;
-    if (indice < visibles.length - 1) irASlide(visibles[indice + 1], true);
+    const indice = activo ? visiblesCache.indexOf(activo) : 0;
+    if (indice < visiblesCache.length - 1) irASlide(visiblesCache[indice + 1], true);
   });
 
-  const visiblesIniciales = obtenerVisibles();
-  const inicial = visiblesIniciales[visiblesIniciales.length >= 3 ? 1 : 0] ?? visiblesIniciales[0];
+  for (const slide of slides) {
+    slide.dataset.active = 'false';
+  }
+  medirGeometria();
+  const inicial =
+    visiblesCache[visiblesCache.length >= 3 ? 1 : 0] ?? visiblesCache[0];
   if (inicial) {
     aplicarActivo(inicial);
     pista.scrollLeft = calcularScrollCentro(inicial);
