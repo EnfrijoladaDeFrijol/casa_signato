@@ -80,7 +80,24 @@ const subtituloMonograma =
     </div>
   </div>
 
-  <div class="inv-papel bg-[var(--bg)] px-6 py-8 text-center sm:px-10 sm:py-10">
+  <div class="inv-papel relative overflow-x-clip bg-[var(--bg)] px-6 py-6 text-center sm:px-10 sm:py-8">
+    <div
+      class="hero-clasico__rama pointer-events-none !absolute -right-10 bottom-2 w-36 select-none opacity-[0.38] mix-blend-multiply sm:w-44"
+      data-parallax
+      data-parallax-speed="0.06"
+      data-parallax-max="22"
+      aria-hidden="true"
+    >
+      <img
+        src="/ilustraciones/botanico/rama1.png"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+        class="inv-vaiven pointer-events-none block h-auto w-full select-none"
+      />
+    </div>
     {
       cliente.frase && (
         <div class="mx-auto max-w-lg">
@@ -94,19 +111,19 @@ const subtituloMonograma =
       )
     }
 
-    <div class:list={['flex flex-col items-center', cliente.frase ? 'mt-6' : 'mt-1']} data-reveal style="--rv: 2">
+    <div class:list={['hero-clasico__monograma flex flex-col items-center', cliente.frase ? 'mt-4' : 'mt-1']} data-reveal style="--rv: 2">
       <div
         class="flex items-center justify-center gap-5 sm:gap-7"
         aria-label={`Monograma editorial de ${cliente.protagonistas}`}
       >
-        <span class="hero-clasico__monograma-letra font-display text-[clamp(3.6rem,15vw,5rem)] font-normal leading-none tracking-[0.06em] text-[var(--ink)]">
+        <span class="hero-clasico__monograma-letra hero-clasico__monograma-letra--izq font-display text-[clamp(3.6rem,15vw,5rem)] font-normal leading-none tracking-[0.06em] text-[var(--ink)]">
           {inicialIzq}
         </span>
         {
           inicialDer && (
             <>
               <span class="hero-clasico__monograma-linea h-14 w-px shrink-0" aria-hidden="true"></span>
-              <span class="hero-clasico__monograma-letra font-display text-[clamp(3.6rem,15vw,5rem)] font-normal leading-none tracking-[0.06em] text-[var(--ink)]">
+              <span class="hero-clasico__monograma-letra hero-clasico__monograma-letra--der font-display text-[clamp(3.6rem,15vw,5rem)] font-normal leading-none tracking-[0.06em] text-[var(--ink)]">
                 {inicialDer}
               </span>
             </>
@@ -127,18 +144,17 @@ const subtituloMonograma =
   .hero-clasico__velo-sup {
     background: linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--ink) 56%, transparent) 0%,
-      color-mix(in srgb, var(--ink) 22%, transparent) 55%,
+      color-mix(in srgb, var(--ink) 72%, transparent) 0%,
+      color-mix(in srgb, var(--ink) 36%, transparent) 55%,
       transparent 100%
     );
   }
   .hero-clasico__velo-inf {
     background: linear-gradient(
       to top,
-      color-mix(in srgb, var(--ink) 68%, transparent) 0%,
-      color-mix(in srgb, var(--ink) 58%, transparent) 34%,
-      color-mix(in srgb, var(--ink) 32%, transparent) 68%,
-      color-mix(in srgb, var(--ink) 10%, transparent) 88%,
+      color-mix(in srgb, var(--ink) 80%, transparent) 0%,
+      color-mix(in srgb, var(--ink) 68%, transparent) 38%,
+      color-mix(in srgb, var(--ink) 38%, transparent) 72%,
       transparent 100%
     );
   }
@@ -176,5 +192,27 @@ const subtituloMonograma =
   @media (prefers-reduced-motion: no-preference) {
     .hero-clasico__img { animation: inv-foto 1.6s var(--ease) both; }
     .hero-clasico__deslizar { animation: hero-deslizar 2.6s var(--ease) infinite; }
+
+    /* Monograma vivo: la línea se traza y las iniciales se acercan al revelarse */
+    :global(.js) .hero-clasico__monograma .hero-clasico__monograma-linea {
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 1.1s var(--ease) 0.35s;
+    }
+    :global(.js) .hero-clasico__monograma .hero-clasico__monograma-letra--izq {
+      transform: translate3d(-14px, 0, 0);
+      transition: transform 1.2s var(--ease) 0.2s;
+    }
+    :global(.js) .hero-clasico__monograma .hero-clasico__monograma-letra--der {
+      transform: translate3d(14px, 0, 0);
+      transition: transform 1.2s var(--ease) 0.2s;
+    }
+    :global(.js) .hero-clasico__monograma.is-visible .hero-clasico__monograma-linea {
+      transform: scaleY(1);
+    }
+    :global(.js) .hero-clasico__monograma.is-visible .hero-clasico__monograma-letra--izq,
+    :global(.js) .hero-clasico__monograma.is-visible .hero-clasico__monograma-letra--der {
+      transform: translate3d(0, 0, 0);
+    }
   }
 </style>

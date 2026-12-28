@@ -72,21 +72,17 @@ export const clientes: ClienteInvitacion[] = [
     categoria: 'bodas',
     tema: 'clasico',
     plan: 'oro',
-    modulosOverride: {
-      rsvpGoogleForm: true,
-    },
     esDemo: true,
     temaColores: {
       bg: '#F7F5F0',
       surface: '#FFFFFF',
-      accent: '#9C7A65',
+      accent: '#825E4A',
       ink: '#33302B',
     },
     titulo: 'Nuestra Boda · Karen & Luis',
     protagonistas: 'Karen & Luis',
     subtitulo: 'Nos casamos',
-    frase:
-      'Después de compartir tantos caminos juntos, queremos celebrar el inicio de nuestra vida en matrimonio rodeados de quienes más queremos.',
+    frase: 'Celebramos el inicio de nuestra vida juntos con quienes más queremos.',
     fechaISO: '2027-06-12',
     horaInicio: '17:00',
     ciudad: 'San Miguel de Allende, Gto.',
@@ -94,7 +90,7 @@ export const clientes: ClienteInvitacion[] = [
     fotoPortadaAlt: 'Portada editorial de la boda de Karen y Luis',
     fotoPosicion: 'center 30%',
     padresPadrinos: {
-      nota: 'Con la bendición de nuestros padres, celebramos el amor que nos une.',
+      nota: '',
       grupos: [
         {
           titulo: 'Padres de la novia',
@@ -116,7 +112,7 @@ export const clientes: ClienteInvitacion[] = [
         nombre: 'Parroquia de San Miguel Arcángel',
         direccion: 'Principal s/n, Zona Centro, San Miguel de Allende, Gto.',
         hora: '17:00 hrs',
-        referencia: 'Acceso por el atrio principal.',
+        referencia: 'Acceso por atrio principal.',
         foto: '/demos/parroquia_boda.webp',
         fotoAlt: 'Fachada de la Parroquia de San Miguel Arcángel',
         googleMapsUrl:
@@ -129,7 +125,7 @@ export const clientes: ClienteInvitacion[] = [
         nombre: 'Hacienda Viñedo San Lucas',
         direccion: 'Carretera a Querétaro Km 9, San Miguel de Allende, Gto.',
         hora: '19:00 hrs',
-        referencia: 'Cóctel de bienvenida en la terraza al llegar.',
+        referencia: 'Cóctel de bienvenida al llegar.',
         foto: '/demos/hacienda_boda.webp',
         fotoAlt: 'Jardines y terraza de Hacienda Viñedo San Lucas',
         googleMapsUrl:
@@ -147,57 +143,54 @@ export const clientes: ClienteInvitacion[] = [
     galeria: [
       {
         url: '/demos/bodaboda-foto1.webp',
-        alt: 'Retrato editorial de Karen y Luis en San Miguel de Allende',
-      },
-      {
-        url: '/demos/boda-foto1_horizontal.webp',
-        alt: 'Karen y Luis compartiendo un momento al aire libre',
-      },
-      {
-        url: '/demos/bodaboda-foto2.webp',
-        alt: 'Sesión previa de bodas de Karen y Luis',
+        alt: 'Retrato vertical de Karen y Luis frente al arco floral',
       },
       {
         url: '/demos/boda-foto2_horizontal.webp',
-        alt: 'Fotografía panorámica de Karen y Luis al atardecer',
+        alt: 'Primer plano de Karen y Luis durante su sesión nupcial',
+      },
+      {
+        url: '/demos/bodaboda-foto2.webp',
+        alt: 'Retrato editorial de Karen y Luis abrazados',
+      },
+      {
+        url: '/demos/boda-foto1_horizontal.webp',
+        alt: 'Toma panorámica de Karen y Luis en el salón de la sesión',
       },
     ],
     itinerario: [
       {
         hora: '17:00',
         titulo: 'Ceremonia Religiosa',
-        descripcion: 'Misa de esponsales en la Parroquia de San Miguel Arcángel.',
         icono: 'ceremonia',
       },
       {
         hora: '19:00',
         titulo: 'Cóctel de Bienvenida',
-        descripcion: 'Música en vivo y canapés en el jardín de la hacienda.',
+        descripcion: 'Música en vivo y canapés.',
         icono: 'brindis',
       },
       {
         hora: '20:30',
         titulo: 'Cena de Tres Tiempos',
-        descripcion: 'Banquete en el salón principal bajo las luces del patio.',
+        descripcion: 'Banquete en el patio.',
         icono: 'cena',
       },
       {
         hora: '22:00',
         titulo: 'Primer Baile',
-        descripcion: 'Vals de los novios e inicio oficial de la pista.',
         icono: 'vals',
       },
       {
         hora: '22:30',
         titulo: 'Fiesta y Música en Vivo',
-        descripcion: 'Celebración hasta el amanecer.',
+        descripcion: 'Pista abierta.',
         icono: 'baile',
       },
     ],
     dressCode: {
       etiqueta: 'Etiqueta Formal de Jardín',
-      descripcion:
-        'Traje oscuro o lino elegante para caballeros; vestido largo o midi formal para damas. Recomendamos tacón ancho por tratarse de jardín empedrado.',
+      descripcion: 'Traje oscuro o lino; vestido largo o midi. Sugerimos tacón ancho.',
       coloresSugeridos: [
         { nombre: 'Salvia', hex: '#8BA888' },
         { nombre: 'Arena', hex: '#C6B4A6' },
@@ -211,19 +204,16 @@ export const clientes: ClienteInvitacion[] = [
       nota: 'Agradecemos reservar los tonos blancos exclusivamente para la novia.',
     },
     mesaRegalos: {
-      mensaje:
-        'Su presencia es nuestro mejor regalo. Si desean tener un detalle con nosotros, ponemos a su disposición estas opciones.',
+      mensaje: 'Tu presencia es nuestro mejor regalo. Si deseas tener un detalle:',
       tiendas: [
         {
           nombre: 'Liverpool',
           numeroEvento: 'Evento #51849201',
-          descripcion: 'Mesa de bodas disponible en línea y tiendas físicas.',
           url: 'https://mesaderegalos.liverpool.com.mx/',
         },
         {
           nombre: 'Amazon México',
           numeroEvento: 'Lista Karen & Luis 2027',
-          descripcion: 'Artículos seleccionados para nuestro nuevo hogar.',
           url: 'https://www.amazon.com.mx/wedding',
         },
       ],
@@ -233,13 +223,6 @@ export const clientes: ClienteInvitacion[] = [
         clabe: '012180015489203417',
         nota: 'También contaremos con buzón de sobres en la recepción.',
       },
-    },
-    rsvpGoogleForm: {
-      url: 'https://docs.google.com/forms/',
-      fechaLimite: '15 de mayo de 2027',
-      instruccion:
-        'Por favor registra tus datos y alergias alimentarias en nuestro formulario de confirmación.',
-      etiquetaBoton: 'Confirmar asistencia en formulario',
     },
     rsvpWhatsapp: {
       telefono: '524150000202',

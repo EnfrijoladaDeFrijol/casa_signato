@@ -2,12 +2,14 @@
 import type { IconoItinerario, ItinerarioItem } from '../../types/invitacion';
 import InvitacionIcono, { type NombreIcono } from './InvitacionIcono.astro';
 import BordeRasgado from './BordeRasgado.astro';
+import SeccionTitulo from './SeccionTitulo.astro';
 
 interface Props {
   itinerario: ItinerarioItem[];
+  sinBordeSuperior?: boolean;
 }
 
-const { itinerario } = Astro.props;
+const { itinerario, sinBordeSuperior = false } = Astro.props;
 
 function mapearIcono(icono?: IconoItinerario): NombreIcono {
   switch (icono) {
@@ -36,19 +38,16 @@ function formatearEtiquetaHora(hora: string): string {
 }
 ---
 
-<section aria-labelledby="titulo-itinerario" data-tono="banda-rasgada" class="inv-papel itinerario-banda">
-  <BordeRasgado posicion="superior" />
+<section
+  aria-labelledby="titulo-itinerario"
+  data-tono="banda-rasgada"
+  data-sin-borde-sup={sinBordeSuperior ? 'true' : undefined}
+  class="inv-papel itinerario-banda"
+>
+  {!sinBordeSuperior && <BordeRasgado posicion="superior" />}
 
   <div class="mx-auto max-w-md">
-    <div class="text-center" data-reveal>
-      <p class="inv-eyebrow">Paso a paso</p>
-      <h2
-        id="titulo-itinerario"
-        class="mt-2 font-display text-[clamp(1.55rem,6vw,2.15rem)] font-medium uppercase tracking-[0.18em] text-[var(--ink)]"
-      >
-        Itinerario de Actividades
-      </h2>
-    </div>
+    <SeccionTitulo id="titulo-itinerario" eyebrow="Paso a paso" titulo="Itinerario" />
 
     <ol class="relative mx-auto mt-12 max-w-[22rem] sm:max-w-sm" data-itinerario-lista>
       <div
@@ -83,7 +82,7 @@ function formatearEtiquetaHora(hora: string): string {
             </div>
 
             <div class="min-w-0 pt-0.5">
-              <p class="inv-script text-[1.2rem] leading-none text-[var(--ink)] opacity-80 [font-variant-numeric:tabular-nums]">
+              <p class="inv-num text-[0.95rem] font-semibold leading-none tracking-[0.06em] text-[var(--accent)] [font-variant-numeric:tabular-nums]">
                 {formatearEtiquetaHora(momento.hora)}
               </p>
               <h3 class="inv-script mt-1 text-[1.85rem] font-medium leading-[1.12] text-[var(--ink)] sm:text-[2.1rem]">
@@ -118,8 +117,39 @@ function formatearEtiquetaHora(hora: string): string {
         transparent 72%
       );
   }
+  .itinerario-banda[data-sin-borde-sup='true'] {
+    margin-top: -1px;
+    padding-top: clamp(3.75rem, 12vw, 5.5rem);
+    background-image:
+      radial-gradient(
+        ellipse 75% 38% at 22% 44%,
+        color-mix(in srgb, var(--accent) 20%, var(--bg)) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 75% 55% at 80% 74%,
+        color-mix(in srgb, var(--accent) 18%, var(--bg)) 0%,
+        transparent 72%
+      );
+  }
   .itinerario-nodo {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, var(--bg));
+    transition:
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 0.4s var(--ease),
+      box-shadow 0.4s var(--ease);
+  }
+  .itinerario-nodo[data-activo='true'] {
+    transform: scale(1.45);
+    background-color: var(--accent);
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--accent) 22%, var(--bg)),
+      0 0 0 6px color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .itinerario-nodo {
+      transition: none;
+    }
   }
   .itinerario-linea-viva {
     transform: scaleY(1);
@@ -176,6 +206,11 @@ function formatearEtiquetaHora(hora: string): string {
       const pivote = altoVentana * 0.72;
       const progreso = rect.height > 0 ? Math.min(1, Math.max(0, (pivote - rect.top) / rect.height)) : 1;
       lineaViva.style.transform = `scaleY(${progreso})`;
+      nodos.forEach((nodo) => {
+        const caja = nodo.getBoundingClientRect();
+        const centroNodo = caja.top + caja.height / 2;
+        nodo.dataset.activo = centroNodo <= pivote ? 'true' : 'false';
+      });
     };
 
     const programar = () => {

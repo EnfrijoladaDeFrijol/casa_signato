@@ -575,6 +575,8 @@ const altPortada = typeof fotoPortada === 'object' && fotoPortada?.alt ? fotoPor
       sello.hidden = true;
       sello.style.display = 'none';
       liberarScroll();
+      // Aviso global (con o sin música) para guías y elementos de la demo
+      window.dispatchEvent(new CustomEvent('signato:sobre-abierto'));
     };
 
     if (consultaMovimiento.matches) {

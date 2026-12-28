@@ -21,7 +21,7 @@ Todas las invitaciones se renderizan desde un **único orquestador** (`src/compo
   - Portada (`Hero`) con nombres, fecha, frase emotiva y **1 fotografía**.
   - Mención honorífica de Padres y Padrinos.
   - Cuenta regresiva en tiempo real (días, horas, minutos, segundos).
-  - Ubicaciones interactivas (Ceremonia y Recepción) con botones directos a Google Maps / Waze.
+  - Ubicaciones interactivas (Ceremonia y Recepción) con botones directos a Google Maps.
   - Confirmación básica por botón de WhatsApp (`https://wa.me/` con mensaje pre-llenado codificado).
 - **🥇 ORO — $449 MXN ⭐** *(El más vendido — XV Años y Bodas)*
   - Todo lo de Plata, más:

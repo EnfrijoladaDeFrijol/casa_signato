@@ -41,15 +41,24 @@ const fechaArq = desglosarFecha(fechaISO);
 
 const lineaHonor =
   categoria === 'bodas'
-    ? 'Tenemos el honor de invitarte a celebrar nuestra boda'
+    ? 'Te invitamos a nuestra boda'
     : categoria === 'xv-anos'
-      ? 'Tengo el honor de invitarte a celebrar mis XV años'
+      ? 'Te invito a mis XV años'
       : categoria === 'bautizos'
-        ? 'Tenemos la alegría de invitarte a compartir este sacramento'
-        : 'Tenemos el honor de invitarte a nuestra celebración';
+        ? 'Te invitamos a su bautizo'
+        : 'Te invitamos a celebrar';
 ---
 
-<section aria-labelledby="titulo-padres" class="inv-papel" data-apertura>
+<section aria-labelledby="titulo-padres" class="inv-papel relative overflow-x-clip" data-apertura>
+  <img
+    src="/ilustraciones/botanico/rama2.png"
+    alt=""
+    aria-hidden="true"
+    loading="lazy"
+    decoding="async"
+    draggable="false"
+    class="padres-rama inv-vaiven pointer-events-none !absolute -left-10 top-6 h-auto w-28 select-none opacity-[0.32] mix-blend-multiply sm:w-36"
+  />
   <div class="mx-auto max-w-2xl text-center">
     <h2 id="titulo-padres" class="inv-eyebrow" data-reveal>
       Con la bendición de
@@ -74,7 +83,7 @@ const lineaHonor =
     <div
       class:list={[
         'mt-6 grid gap-x-4 gap-y-6 sm:gap-x-10',
-        totalGrupos >= 2 ? 'grid-cols-2' : 'grid-cols-1',
+        totalGrupos >= 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1',
       ]}
     >
       {
@@ -84,7 +93,7 @@ const lineaHonor =
             <div
               class:list={[
                 'min-w-0 text-center',
-                esTerceroImpar && 'col-span-2 mx-auto w-full max-w-xs border-t border-[var(--border-soft)] pt-5',
+                esTerceroImpar && 'sm:col-span-2 mx-auto w-full max-w-xs border-t border-[var(--border-soft)] pt-5',
               ]}
               data-reveal
               style={`--rv: ${i + 2}`}
@@ -94,7 +103,7 @@ const lineaHonor =
               </h3>
               <ul class="mt-2 space-y-1">
                 {grupo.nombres.map((nombre) => (
-                  <li class="font-display text-[1.15rem] font-medium leading-snug text-[var(--ink)] sm:text-[1.45rem]">
+                  <li class="text-balance font-display text-[1.15rem] font-medium leading-snug text-[var(--ink)] sm:text-[1.45rem]">
                     {nombre}
                   </li>
                 ))}
@@ -107,7 +116,7 @@ const lineaHonor =
 
     {
       protagonistas && (
-        <div class="mt-8 border-t border-[var(--border-soft)] pt-8 sm:mt-10 sm:pt-10" data-reveal style="--rv: 3">
+        <div class="mt-6 border-t border-[var(--border-soft)] pt-6 sm:mt-8 sm:pt-8" data-reveal style="--rv: 3">
           {parejaMatch ? (
             <p class="inv-script flex max-w-full flex-col items-center leading-none text-[var(--ink)]">
               <span class="max-w-full break-words text-[clamp(3.8rem,15.5vw,5.4rem)] leading-[0.88]">
@@ -155,6 +164,11 @@ const lineaHonor =
 </section>
 
 <style>
+  .padres-rama {
+    animation-duration: 11s;
+    animation-delay: -3s;
+    transform-origin: 0% 0%;
+  }
   .padres-fecha-banda {
     border-color: color-mix(in srgb, var(--ink) 35%, transparent);
   }

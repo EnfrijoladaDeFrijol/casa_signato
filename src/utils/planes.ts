@@ -33,7 +33,7 @@ export const PLANES_INFO: Record<PlanTipo, PlanInfo> = {
       'Portada editorial con 1 fotografía y frase emotiva',
       'Mención honorífica de padres y padrinos',
       'Cuenta regresiva en tiempo real',
-      'Ubicaciones directas a Google Maps y Waze',
+      'Ubicaciones directas con Google Maps',
       'Confirmación rápida por WhatsApp',
     ],
   },

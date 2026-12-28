@@ -3,10 +3,11 @@
 interface Props {
   posicion: 'superior' | 'inferior';
   sombra?: 'suave' | 'foto';
+  fill?: string;
   class?: string;
 }
 
-const { posicion, sombra = 'suave', class: clase } = Astro.props;
+const { posicion, sombra = 'suave', fill, class: clase } = Astro.props;
 
 let semilla = posicion === 'superior' ? 19 : 37;
 const azar = () => {
@@ -44,6 +45,7 @@ const desplazamientoSombra =
   ]}
   data-sombra={sombra}
   data-pos={posicion}
+  style={fill ? `--borde-fill: ${fill}` : undefined}
   viewBox={`0 0 ${ANCHO} ${ALTO}`}
   preserveAspectRatio="none"
   aria-hidden="true"
@@ -69,7 +71,7 @@ const desplazamientoSombra =
     bottom: 0;
   }
   .borde-rasgado__papel {
-    fill: var(--bg);
+    fill: var(--borde-fill, var(--bg));
   }
   .borde-rasgado__sombra {
     fill: color-mix(in srgb, var(--ink) 11%, transparent);

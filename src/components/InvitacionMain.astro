@@ -53,6 +53,7 @@ const fotoCierre = dispersas ? undefined : hayFotos ? fotosReales[fotosReales.le
 // Modo revista (5 o 6 fotos): reparte todas las fotos sin galería apilada
 const revista = dispersas && fotosReales.length >= 5;
 const fotoBanda = dispersas && !revista ? fotosReales[1] : undefined;
+const juntaBandaItinerario = Boolean(fotoBanda && modulos.itinerario && cliente.itinerario);
 const fotoImpresa = dispersas && !revista ? fotosReales[2] : undefined;
 const fotoCierreDispersa =
   dispersas && !revista && fotosReales.length >= 4 ? fotosReales[3] : undefined;
@@ -72,7 +73,7 @@ const fotosGaleria = hayFotos
 ---
 
 <main class="inv-flow">
-  {cliente.esDemo === true && <DemoTopBar tema={cliente.tema} />}
+  {cliente.esDemo === true && <DemoTopBar tema={cliente.tema} modulos={modulos} tieneSobre={mostrarSobre} nombreDemo={cliente.protagonistas} />}
   {
     mostrarSobre && (
       <SelloBienvenida
@@ -124,12 +125,22 @@ const fotosGaleria = hayFotos
     )
   }
 
-  {fotoBanda && <InterludioFoto variante="banda" foto={fotoBanda} />}
+  {
+    fotoBanda && (
+      <InterludioFoto
+        variante="banda"
+        foto={fotoBanda}
+        bordeInferiorFill={
+          juntaBandaItinerario ? 'color-mix(in srgb, var(--accent) 14%, var(--bg))' : undefined
+        }
+      />
+    )
+  }
   {fotoRevistaUbicaciones && <InterludioFoto variante="impresa" foto={fotoRevistaUbicaciones} />}
 
   {
     modulos.itinerario && cliente.itinerario && (
-      <Itinerario itinerario={cliente.itinerario} />
+      <Itinerario itinerario={cliente.itinerario} sinBordeSuperior={juntaBandaItinerario} />
     )
   }
 

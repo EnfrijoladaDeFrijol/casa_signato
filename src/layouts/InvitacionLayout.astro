@@ -525,14 +525,14 @@ const estiloVariables = [
     justify-content: center;
     gap: 0.6rem;
     min-height: 3rem;
-    padding: 0.8rem 1.7rem;
+    padding: 0.85rem 1.85rem;
     border: 1px solid transparent;
-    border-radius: 999px;
+    border-radius: 2px;
     font-size: 0.6875rem;
     font-weight: 600;
     line-height: 1.35;
     text-align: center;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     text-decoration: none;
     cursor: pointer;
@@ -542,7 +542,8 @@ const estiloVariables = [
       scale 0.25s var(--ease),
       background-color 0.3s var(--ease),
       color 0.3s var(--ease),
-      border-color 0.3s var(--ease);
+      border-color 0.3s var(--ease),
+      outline-color 0.3s var(--ease);
   }
   .inv-btn:focus-visible,
   .inv-link:focus-visible {
@@ -553,16 +554,20 @@ const estiloVariables = [
     background-color: var(--accent);
     border-color: var(--accent);
     color: var(--surface);
+    outline: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    outline-offset: 3px;
   }
   .inv-btn--tinta {
     background-color: var(--ink);
     border-color: var(--ink);
     color: var(--bg);
-    min-height: 2.875rem;
+    outline: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
+    outline-offset: 3px;
   }
   .inv-btn--line {
-    border-color: var(--accent);
-    color: var(--accent);
+    background-color: transparent;
+    border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+    color: var(--ink);
   }
   .inv-btn--invert {
     background-color: var(--bg);
@@ -582,12 +587,14 @@ const estiloVariables = [
       border-color: var(--ink);
     }
     .inv-btn--tinta:hover {
-      background-color: color-mix(in srgb, var(--ink) 84%, var(--accent));
-      border-color: color-mix(in srgb, var(--ink) 84%, var(--accent));
+      background-color: color-mix(in srgb, var(--ink) 86%, var(--accent));
+      border-color: color-mix(in srgb, var(--ink) 86%, var(--accent));
+      outline-color: var(--accent);
     }
     .inv-btn--line:hover {
-      background-color: var(--accent);
-      color: var(--surface);
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
     }
     .inv-btn--invert:hover {
       background-color: var(--accent-soft);
@@ -787,6 +794,26 @@ const estiloVariables = [
   }
   [data-parallax] {
     will-change: transform;
+  }
+
+  /* Vaivén botánico: solo transform, apagado con movimiento reducido */
+  @keyframes inv-vaiven {
+    0%,
+    100% {
+      transform: rotate(-1.4deg) translate3d(0, 0, 0);
+    }
+    50% {
+      transform: rotate(1.4deg) translate3d(0, -4px, 0);
+    }
+  }
+  .inv-vaiven {
+    animation: inv-vaiven 9s ease-in-out infinite;
+    transform-origin: 50% 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .inv-vaiven {
+      animation: none;
+    }
   }
 
   /* ───────── Movimiento: solo opacity, transform y clip-path ───────── */

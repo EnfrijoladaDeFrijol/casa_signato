@@ -9,6 +9,8 @@ interface Props {
   fotoSecundaria?: string;
   altSecundario?: string;
   compactoSuperior?: boolean;
+  /** Color de relleno opcional para el borde rasgado inferior (variante "banda"). */
+  bordeInferiorFill?: string;
   /** Pie editorial discreto debajo de la foto (solo en variante "impresa"). */
   pie?: string;
 }
@@ -20,6 +22,7 @@ const {
   fotoSecundaria,
   altSecundario,
   compactoSuperior = false,
+  bordeInferiorFill,
   pie,
 } = Astro.props;
 const estiloImg = posicion ? `object-position: ${posicion}` : undefined;
@@ -132,7 +135,7 @@ const estiloImg = posicion ? `object-position: ${posicion}` : undefined;
           <img
             src={foto.url}
             alt={foto.alt}
-            style={estiloImg ?? 'object-position: center 20%'}
+            style={estiloImg ?? 'object-position: center 10%'}
             loading="lazy"
             decoding="async"
             class="h-full w-full object-cover"
@@ -141,7 +144,7 @@ const estiloImg = posicion ? `object-position: ${posicion}` : undefined;
         <span class="interludio-velo-sup pointer-events-none absolute inset-x-0 top-0 h-1/4" aria-hidden="true" />
         <span class="interludio-velo-inf pointer-events-none absolute inset-x-0 bottom-0 h-1/4" aria-hidden="true" />
         <BordeRasgado posicion="superior" sombra="foto" class="h-6 sm:h-8" />
-        <BordeRasgado posicion="inferior" sombra="foto" class="h-6 sm:h-8" />
+        <BordeRasgado posicion="inferior" sombra="foto" fill={bordeInferiorFill} class="h-6 sm:h-8" />
       </figure>
     </div>
   )

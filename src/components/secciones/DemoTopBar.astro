@@ -1,11 +1,15 @@
 ---
+import type { ModulosInvitacion } from '../../types/invitacion';
 import { esWhatsappActivo, obtenerEnlaceCotizacion } from '../../data/marca';
 
 interface Props {
   tema: string;
+  modulos?: ModulosInvitacion;
+  tieneSobre?: boolean;
+  nombreDemo?: string;
 }
 
-const { tema } = Astro.props;
+const { tema, modulos, tieneSobre = false, nombreDemo } = Astro.props;
 const etiquetas: Record<string, string> = {
   clasico: 'CLÁSICO',
   'xv-editorial': 'EDITORIAL',
@@ -13,28 +17,163 @@ const etiquetas: Record<string, string> = {
 };
 const etiqueta = etiquetas[tema] ?? tema.toUpperCase();
 const enlace = obtenerEnlaceCotizacion();
+
+const tieneMusica = Boolean(modulos?.musica);
 ---
 
-<div class="demo-topbar fixed inset-x-0 top-0 z-[45] h-11">
-  <div class="mx-auto flex h-full w-full max-w-3xl items-center justify-between gap-2 px-3 sm:px-5">
+<div
+  class="demo-topbar fixed inset-x-0 top-0 z-[45] h-11"
+  data-demo-topbar
+  data-tiene-sobre={tieneSobre ? 'true' : 'false'}
+>
+  <div class="relative mx-auto flex h-full w-full max-w-3xl items-center justify-between gap-2 px-3 sm:px-5">
     <a
       href="/#muestras"
-      class="demo-topbar__volver inline-flex min-h-11 items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.16em]"
+      class="demo-topbar__volver inline-flex min-h-9 items-center gap-1 rounded-full px-2 text-[11px] font-semibold uppercase tracking-[0.16em]"
     >
       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M14.5 6.5 9 12l5.5 5.5" />
       </svg>
       Volver
     </a>
-    <p class="demo-topbar__tema text-[10px] font-semibold uppercase tracking-[0.3em]">{etiqueta}</p>
+
+    <button
+      type="button"
+      data-guia-boton
+      aria-expanded="false"
+      aria-controls="demo-onboarding"
+      aria-label={nombreDemo ? `Ver guía rápida de ${nombreDemo}` : 'Ver guía rápida de la demo'}
+      class="demo-topbar__guia inline-flex min-h-8 items-center gap-2 rounded-full px-3 text-[10px] font-semibold uppercase tracking-[0.26em]"
+    >
+      <span class="demo-topbar__guia-texto">Guía</span>
+      <span class="demo-topbar__tema hidden sm:inline" aria-hidden="true">· {etiqueta}</span>
+    </button>
+
     <a
       href={enlace}
       target={esWhatsappActivo() ? '_blank' : undefined}
       rel={esWhatsappActivo() ? 'noopener noreferrer' : undefined}
-      class="demo-topbar__cta inline-flex h-8 items-center px-3.5 text-[10px] font-semibold uppercase tracking-[0.14em]"
+      class="demo-topbar__cta inline-flex h-8 items-center rounded-full px-4 text-[10px] font-semibold uppercase tracking-[0.14em]"
     >
       Quiero una así
     </a>
+  </div>
+</div>
+
+<!-- Velo suave de una sola vez (pointer-events-none para permitir scroll inmediato al primer deslizamiento) -->
+<div
+  data-onboarding-velo
+  aria-hidden="true"
+  class="demo-velo pointer-events-none fixed inset-0 z-[39]"
+/>
+
+<!-- Guía minimalista de una sola vez: gesto de deslizar + texto sencillo de colores y música -->
+<div
+  id="demo-onboarding"
+  data-onboarding-capa
+  role="dialog"
+  aria-modal="false"
+  aria-hidden="true"
+  aria-label="Indicaciones de colores, música y desplazamiento"
+  class="demo-capa pointer-events-none fixed inset-0 z-[41] flex flex-col justify-between px-4 pb-[4.25rem] pt-14 sm:px-6 sm:pb-[4.75rem]"
+>
+  <div class="demo-capa__centro my-auto flex items-center justify-center" aria-hidden="true">
+    <div class="demo-scroll">
+      <!-- Pista vertical y estela de arrastre -->
+      <span class="demo-scroll__pista" />
+      <span class="demo-scroll__estela" />
+      <svg
+        class="demo-scroll__chevrons"
+        viewBox="0 0 12 12"
+        fill="none"
+        stroke="var(--accent)"
+        stroke-width="1.05"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path class="demo-scroll__chev--1" d="M2.5 5.2 6 1.8l3.5 3.4" />
+        <path class="demo-scroll__chev--2" d="M2.5 9.6 6 6.2l3.5 3.4" />
+      </svg>
+
+      <!-- Mano esbelta inclinada deslizando la pantalla hacia arriba -->
+      <svg
+        class="demo-scroll__mano"
+        viewBox="0 0 32 34"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          stroke-width="1.05"
+          vector-effect="non-scaling-stroke"
+          d="M10.6 30.8c-1.2-2.4-3.2-4.8-5.2-8l-1-1.6a1.6 1.6 0 0 1 2.7-1.7c1.1 1.7 3.2 2 3.2-.1V5.9a1.7 1.7 0 0 1 3.4 0V15a1.58 1.58 0 0 1 3.1.3v1.2a1.5 1.5 0 0 1 2.9.4v1.2a1.4 1.4 0 0 1 2.65.55V21.6c0 3.8-1.55 6.6-3.15 9.2"
+        />
+        <path
+          stroke-width="0.9"
+          vector-effect="non-scaling-stroke"
+          d="M13.7 15v2M16.8 16.5v1.8M19.7 18.1v1.5"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <div class="mx-auto flex w-full items-end justify-between gap-4">
+    <!-- Colores -->
+    <button
+      type="button"
+      data-onboarding-colores
+      tabindex="-1"
+      class="demo-senal flex max-w-[8.5rem] flex-col items-start rounded-2xl text-left sm:max-w-[11rem]"
+    >
+      <span class="text-[0.875rem] font-medium leading-[1.35] text-[var(--ink)] sm:text-[0.9375rem]">
+        Cambia aquí los colores
+      </span>
+
+      <svg
+        class="demo-senal__flecha ml-1.5 mt-1.5 h-7 w-7 text-[var(--accent)]"
+        viewBox="0 0 36 36"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.35"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M21 5C14.5 10.5 11.5 18.5 11 29.5" />
+        <path d="M6 24.5L11 30L16.5 25" />
+      </svg>
+    </button>
+
+    <!-- Música -->
+    {
+      tieneMusica && (
+        <button
+          type="button"
+          data-onboarding-musica
+          tabindex="-1"
+          class="demo-senal ml-auto flex max-w-[8.5rem] flex-col items-end rounded-2xl text-right sm:max-w-[11rem]"
+        >
+          <span class="text-[0.875rem] font-medium leading-[1.35] text-[var(--ink)] sm:text-[0.9375rem]">
+            Pon o pausa la música
+          </span>
+
+          <svg
+            class="demo-senal__flecha mr-1.5 mt-1.5 h-7 w-7 text-[var(--accent)]"
+            viewBox="0 0 36 36"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M15 5C21.5 10.5 24.5 18.5 25 29.5" />
+            <path d="M30 24.5L25 30L19.5 25" />
+          </svg>
+        </button>
+      )
+    }
   </div>
 </div>
 
@@ -51,16 +190,363 @@ const enlace = obtenerEnlaceCotizacion();
   .demo-topbar__tema {
     color: var(--ink-muted);
   }
+  .demo-topbar__guia {
+    color: var(--ink);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .demo-topbar__guia-texto {
+    padding-bottom: 2px;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  }
+  .demo-topbar__guia[aria-expanded='true'] .demo-topbar__guia-texto {
+    border-bottom-color: var(--accent);
+  }
+  @media (hover: hover) {
+    .demo-topbar__guia:hover .demo-topbar__guia-texto {
+      border-bottom-color: var(--accent);
+    }
+  }
   .demo-topbar__cta {
-    border-radius: 999px;
     background-color: var(--ink);
     color: var(--bg);
     text-decoration: none;
     touch-action: manipulation;
   }
   .demo-topbar__volver:focus-visible,
-  .demo-topbar__cta:focus-visible {
-    outline: 2px solid var(--accent);
+  .demo-topbar__cta:focus-visible,
+  .demo-topbar__guia:focus-visible,
+  .demo-senal:focus-visible {
+    outline: 1.5px solid var(--accent);
     outline-offset: 2px;
   }
+
+  /* Velo traslúcido: blur estático, solo anima opacity */
+  .demo-velo {
+    background-color: color-mix(in srgb, var(--bg) 80%, transparent);
+    -webkit-backdrop-filter: blur(5px) saturate(1.05);
+    backdrop-filter: blur(5px) saturate(1.05);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.32s var(--ease),
+      visibility 0s linear 0.32s;
+  }
+  .demo-velo[data-activo='true'] {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* Capa minimalista: solo opacity y transform */
+  .demo-capa {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.32s var(--ease),
+      visibility 0s linear 0.32s;
+  }
+  .demo-capa[data-activo='true'] {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .demo-capa__centro,
+  .demo-senal {
+    transform: translate3d(0, 8px, 0);
+    transition: transform 0.38s var(--ease);
+  }
+  .demo-capa[data-activo='true'] .demo-capa__centro,
+  .demo-capa[data-activo='true'] .demo-senal {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .demo-capa[data-activo='true'] .demo-senal {
+    pointer-events: auto;
+  }
+  .demo-senal:active {
+    transform: scale(0.97);
+  }
+
+  /* Gesto de deslizar (swipe up): recorrido largo sin aro de clic, solo transform y opacity */
+  .demo-scroll {
+    position: relative;
+    width: 4.5rem;
+    height: 7.25rem;
+  }
+  .demo-scroll__pista {
+    position: absolute;
+    left: 50%;
+    top: 1.15rem;
+    width: 1px;
+    height: 3.4rem;
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--ink) 14%, transparent);
+    transform: translateX(-50%);
+  }
+  .demo-scroll__estela {
+    position: absolute;
+    left: 50%;
+    top: 1.15rem;
+    width: 1.5px;
+    height: 3.4rem;
+    border-radius: 999px;
+    background: linear-gradient(to top, transparent 0%, var(--accent) 100%);
+    transform-origin: bottom center;
+    transform: translateX(-50%) scaleY(0.08);
+    animation: estelaArrastre 2.4s cubic-bezier(0.36, 0, 0.2, 1) infinite;
+  }
+  .demo-scroll__chevrons {
+    position: absolute;
+    left: 50%;
+    top: 0.1rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    transform: translateX(-50%);
+  }
+  .demo-scroll__chev--1 {
+    animation: chevronPulso 2.4s ease-out 0.16s infinite;
+  }
+  .demo-scroll__chev--2 {
+    animation: chevronPulso 2.4s ease-out infinite;
+  }
+  .demo-scroll__mano {
+    position: absolute;
+    /* Punta del índice (37.5%, 12.4%) alineada al eje central de la pista */
+    left: calc(50% - 0.94rem);
+    top: 2.3rem;
+    width: 2.5rem;
+    height: 2.65rem;
+    color: color-mix(in srgb, var(--ink) 74%, transparent);
+    transform-origin: 37.5% 12.4%;
+    animation: manoDeslizar 2.4s cubic-bezier(0.36, 0, 0.2, 1) infinite;
+  }
+
+  .demo-senal {
+    pointer-events: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .demo-senal__flecha {
+    animation: flechaApuntar 2.6s ease-in-out infinite;
+  }
+
+  @keyframes manoDeslizar {
+    0% {
+      opacity: 0;
+      transform: translate3d(2px, 24px, 0) rotate(-25deg);
+    }
+    16% {
+      opacity: 0.9;
+      transform: translate3d(0, 20px, 0) rotate(-23deg);
+    }
+    74% {
+      opacity: 0.9;
+      transform: translate3d(0, -22px, 0) rotate(-11deg);
+    }
+    94%,
+    100% {
+      opacity: 0;
+      transform: translate3d(0, -26px, 0) rotate(-9deg);
+    }
+  }
+
+  @keyframes estelaArrastre {
+    0%,
+    14% {
+      opacity: 0;
+      transform: translateX(-50%) scaleY(0.06);
+    }
+    24% {
+      opacity: 0.75;
+    }
+    74% {
+      opacity: 0.85;
+      transform: translateX(-50%) scaleY(1);
+    }
+    94%,
+    100% {
+      opacity: 0;
+      transform: translateX(-50%) scaleY(1);
+    }
+  }
+
+  @keyframes chevronPulso {
+    0%,
+    30% {
+      opacity: 0.18;
+      transform: translate3d(0, 2px, 0);
+    }
+    68% {
+      opacity: 0.85;
+      transform: translate3d(0, -1px, 0);
+    }
+    100% {
+      opacity: 0.18;
+      transform: translate3d(0, 2px, 0);
+    }
+  }
+
+  @keyframes flechaApuntar {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, 4px, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-velo,
+    .demo-capa,
+    .demo-capa__centro,
+    .demo-senal {
+      transition: none;
+    }
+    .demo-scroll__mano,
+    .demo-scroll__estela,
+    .demo-scroll__chev--1,
+    .demo-scroll__chev--2,
+    .demo-senal__flecha {
+      animation: none;
+    }
+    .demo-scroll__mano {
+      transform: rotate(-16deg);
+    }
+    .demo-scroll__estela {
+      opacity: 0.6;
+      transform: translateX(-50%) scaleY(0.8);
+    }
+  }
 </style>
+
+<script>
+  const barra = document.querySelector<HTMLElement>('[data-demo-topbar]');
+  const velo = document.querySelector<HTMLElement>('[data-onboarding-velo]');
+  const capa = document.querySelector<HTMLElement>('[data-onboarding-capa]');
+
+  if (barra && velo && capa) {
+    const btnGuia = barra.querySelector<HTMLButtonElement>('[data-guia-boton]');
+    const btnColores = capa.querySelector<HTMLButtonElement>('[data-onboarding-colores]');
+    const btnMusica = capa.querySelector<HTMLButtonElement>('[data-onboarding-musica]');
+
+    const CLAVE_UNICA = 'signato:guia-demo-unica';
+    let scrollInicial = 0;
+
+    const estaActiva = () => capa.dataset.activo === 'true';
+
+    const yaVista = () => {
+      try {
+        return window.sessionStorage.getItem(CLAVE_UNICA) === '1';
+      } catch {
+        return false;
+      }
+    };
+
+    const marcarVista = () => {
+      try {
+        window.sessionStorage.setItem(CLAVE_UNICA, '1');
+      } catch {
+        /* Sin almacenamiento disponible */
+      }
+    };
+
+    const actualizarTabIndex = (activa: boolean) => {
+      const valor = activa ? 0 : -1;
+      if (btnColores) btnColores.tabIndex = valor;
+      if (btnMusica) btnMusica.tabIndex = valor;
+    };
+
+    const alDesplazar = () => {
+      if (Math.abs(window.scrollY - scrollInicial) > 6) mostrarGuia(false);
+    };
+
+    const alRuedaODeslizar = () => {
+      if (estaActiva()) mostrarGuia(false);
+    };
+
+    function mostrarGuia(activa: boolean) {
+      velo.dataset.activo = activa ? 'true' : 'false';
+      capa.dataset.activo = activa ? 'true' : 'false';
+      capa.setAttribute('aria-hidden', activa ? 'false' : 'true');
+      btnGuia?.setAttribute('aria-expanded', activa ? 'true' : 'false');
+      actualizarTabIndex(activa);
+
+      if (activa) {
+        marcarVista();
+        scrollInicial = window.scrollY;
+        window.addEventListener('scroll', alDesplazar, { passive: true });
+        window.addEventListener('wheel', alRuedaODeslizar, { passive: true });
+        window.addEventListener('touchmove', alRuedaODeslizar, { passive: true });
+      } else {
+        window.removeEventListener('scroll', alDesplazar);
+        window.removeEventListener('wheel', alRuedaODeslizar);
+        window.removeEventListener('touchmove', alRuedaODeslizar);
+      }
+    }
+
+    btnGuia?.addEventListener('click', () => {
+      mostrarGuia(!estaActiva());
+      btnGuia.blur();
+    });
+
+    btnColores?.addEventListener('click', () => {
+      mostrarGuia(false);
+      window.dispatchEvent(new CustomEvent('signato:abrir-paletas'));
+    });
+
+    btnMusica?.addEventListener('click', () => {
+      mostrarGuia(false);
+      document.querySelector<HTMLElement>('[data-musica-boton]')?.click();
+    });
+
+    // Cierra al tocar cualquier punto fuera de la barra superior o controles reales, evitando clics accidentales debajo del velo
+    document.addEventListener(
+      'click',
+      (evento) => {
+        if (!estaActiva()) return;
+        const objetivo = evento.target as HTMLElement | null;
+        if (!objetivo) return;
+        if (
+          capa.contains(objetivo) ||
+          barra.contains(objetivo) ||
+          objetivo.closest('[data-demo-switcher], [data-musica-widget]')
+        ) {
+          if (objetivo.closest('[data-demo-switcher], [data-musica-widget]')) {
+            mostrarGuia(false);
+          }
+          return;
+        }
+        evento.preventDefault();
+        evento.stopPropagation();
+        mostrarGuia(false);
+      },
+      true,
+    );
+
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape' && estaActiva()) {
+        mostrarGuia(false);
+      }
+    });
+
+    const mostrarUnaVez = () => {
+      if (yaVista() || estaActiva()) return;
+      mostrarGuia(true);
+    };
+
+    const sello = document.querySelector<HTMLElement>('[data-sello-bienvenida]');
+    if (barra.dataset.tieneSobre === 'true' && sello && !sello.hidden) {
+      window.addEventListener(
+        'signato:sobre-abierto',
+        () => window.setTimeout(mostrarUnaVez, 380),
+        { once: true },
+      );
+    } else {
+      window.setTimeout(mostrarUnaVez, 650);
+    }
+  }
+</script>

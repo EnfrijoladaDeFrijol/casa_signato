@@ -33,7 +33,7 @@ const unidades = [
               >
                 <span
                   data-tiempo={item.campo}
-                  class="font-display text-[var(--surface)] tabular-nums text-[clamp(1.25rem,5.4vw,2rem)] font-semibold leading-none tracking-normal [font-family:'Cormorant_Garamond',var(--font-display),serif]"
+                  class="inline-block font-display text-[var(--surface)] tabular-nums text-[clamp(1.25rem,5.4vw,2rem)] font-semibold leading-none tracking-normal [font-family:'Cormorant_Garamond',var(--font-display),serif]"
                 >
                   00
                 </span>
@@ -85,6 +85,20 @@ const unidades = [
     const elEstado = contenedor.querySelector<HTMLElement>('[data-contador-estado]');
 
     const pad = (valor: number) => String(valor).padStart(2, '0');
+    const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let segundoPrevio = -1;
+
+    // Micro-fade vertical en segundos (solo opacity y transform)
+    const tick = () => {
+      if (!elSegundos || reducirMovimiento.matches || typeof elSegundos.animate !== 'function') return;
+      elSegundos.animate(
+        [
+          { opacity: 0.45, transform: 'translate3d(0, 3px, 0)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+        ],
+        { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+      );
+    };
 
     const actualizar = () => {
       const diferencia = objetivoMs - Date.now();
@@ -107,6 +121,8 @@ const unidades = [
       if (elHoras) elHoras.textContent = pad(horas);
       if (elMinutos) elMinutos.textContent = pad(minutos);
       if (elSegundos) elSegundos.textContent = pad(segundos);
+      if (segundoPrevio !== -1 && segundos !== segundoPrevio) tick();
+      segundoPrevio = segundos;
       return true;
     };
 
