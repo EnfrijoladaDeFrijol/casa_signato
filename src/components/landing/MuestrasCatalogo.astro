@@ -33,17 +33,32 @@ const muestraInicial = muestrasConMeta[indiceInicial] ?? muestrasConMeta[0];
   <div class="velo-orb velo-orb--dorado top-1/3 left-1/2 h-56 w-72 -translate-x-1/2 opacity-50 sm:h-72 sm:w-96" aria-hidden="true"></div>
   <div class="velo-orb velo-orb--arcilla bottom-8 left-1/2 h-56 w-72 -translate-x-1/2 opacity-35 sm:h-72 sm:w-96" aria-hidden="true"></div>
 
-  <!-- Filigranas botánicas doradas en marca de agua ancladas a la columna editorial en cualquier pantalla -->
+  <!-- Ramilletes botánicos con planos diferenciados de opacidad (protagonista vs. eco suave) -->
   <OrnamentoMarca
-    variante="rama-lateral"
+    variante="ramillete-eucalipto"
     tono="claro"
-    class="cs-rama-vaiven absolute top-10 -left-6 z-0 w-20 opacity-40 sm:top-16 sm:left-[max(0.5rem,calc(50%-38rem))] sm:w-28 sm:opacity-60 lg:w-36 lg:opacity-75"
+    paleta="botanica"
+    class="cs-rama-vaiven absolute top-6 -left-5 z-0 w-24 opacity-75 sm:top-12 sm:left-[max(0.25rem,calc(50%-39rem))] sm:w-36 sm:opacity-90 lg:w-44 lg:opacity-95"
   />
   <OrnamentoMarca
-    variante="rama-lateral"
+    variante="brote-hojas"
     tono="claro"
+    paleta="botanica"
     espejo={true}
-    class="cs-rama-vaiven--alt absolute -right-6 bottom-12 z-0 w-20 opacity-40 sm:right-[max(0.5rem,calc(50%-38rem))] sm:bottom-14 sm:w-28 sm:opacity-60 lg:w-36 lg:opacity-75"
+    class="cs-rama-vaiven--suave absolute top-14 right-1 z-0 w-16 opacity-32 sm:top-20 sm:right-[max(1rem,calc(50%-35rem))] sm:w-24 sm:opacity-45"
+  />
+  <OrnamentoMarca
+    variante="brote-hojas"
+    tono="claro"
+    paleta="botanica"
+    class="cs-rama-vaiven--suave absolute bottom-16 left-1 z-0 w-16 opacity-38 sm:bottom-20 sm:left-[max(1rem,calc(50%-35rem))] sm:w-24 sm:opacity-55"
+  />
+  <OrnamentoMarca
+    variante="ramillete-eucalipto"
+    tono="claro"
+    paleta="botanica"
+    espejo={true}
+    class="cs-rama-vaiven--alt absolute -right-5 bottom-8 z-0 w-24 opacity-52 sm:right-[max(0.25rem,calc(50%-39rem))] sm:bottom-10 sm:w-36 sm:opacity-68 lg:w-44 lg:opacity-76"
   />
 
   <div class="relative mx-auto w-full min-w-0 max-w-6xl px-4 sm:px-6">

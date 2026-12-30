@@ -12,8 +12,23 @@ const usaWhatsapp = esWhatsappActivo();
 const etiquetaCotizar = obtenerEtiquetaCtaCotizar();
 ---
 
-<section class="py-16 sm:py-24">
-  <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+<section class="velo-scope relative py-16 sm:py-24">
+  <!-- Brotes botánicos exteriores con distinta intensidad junto al pliego oscuro -->
+  <OrnamentoMarca
+    variante="brote-hojas"
+    tono="claro"
+    paleta="botanica"
+    class="cs-rama-vaiven--suave absolute top-9 left-2 z-0 w-20 opacity-80 sm:top-12 sm:left-[max(1rem,calc(50%-36rem))] sm:w-28 sm:opacity-95"
+  />
+  <OrnamentoMarca
+    variante="brote-hojas"
+    tono="claro"
+    paleta="botanica"
+    espejo={true}
+    class="cs-rama-vaiven--suave absolute right-2 bottom-9 z-0 w-20 opacity-38 sm:right-[max(1rem,calc(50%-36rem))] sm:bottom-12 sm:w-28 sm:opacity-50"
+  />
+
+  <div class="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
     <div
       data-reveal
       class="velo-scope filo-dorado-sup relative overflow-hidden rounded-[2rem] border border-signato-dorado/32 bg-signato-contraste px-6 py-14 text-center text-signato-lienzo shadow-[inset_0_0_0_1px_rgba(223,199,146,0.08)] sm:rounded-[2.5rem] sm:px-12 sm:py-[4.5rem]"
@@ -25,9 +40,9 @@ const etiquetaCotizar = obtenerEtiquetaCtaCotizar();
       <OrnamentoMarca variante="esquina-filigrana" tono="oscuro" class="absolute bottom-3.5 left-3.5 z-[2] h-7 w-7 -scale-y-100 opacity-75 sm:bottom-5 sm:left-5 sm:h-9 sm:w-9" />
       <OrnamentoMarca variante="esquina-filigrana" tono="oscuro" class="absolute right-3.5 bottom-3.5 z-[2] h-7 w-7 rotate-180 opacity-75 sm:right-5 sm:bottom-5 sm:h-9 sm:w-9" />
 
-      <!-- Ramitas botánicas doradas en marca de agua dentro del pliego oscuro -->
-      <OrnamentoMarca variante="rama-lateral" tono="oscuro" class="cs-rama-vaiven absolute -bottom-6 left-2 z-[1] hidden w-28 opacity-35 sm:block lg:left-8 lg:w-32" />
-      <OrnamentoMarca variante="rama-lateral" tono="oscuro" espejo={true} class="cs-rama-vaiven--alt absolute -top-6 right-2 z-[1] hidden w-28 opacity-35 sm:block lg:right-8 lg:w-32" />
+      <!-- Ramilletes botánicos en salvia luminosa y pan de oro con planos diferenciados -->
+      <OrnamentoMarca variante="ramillete-eucalipto" tono="oscuro" paleta="botanica" class="cs-rama-vaiven absolute -bottom-8 -left-4 z-[1] w-24 opacity-58 sm:-bottom-6 sm:left-3 sm:w-32 sm:opacity-78 lg:left-8 lg:w-40 lg:opacity-88" />
+      <OrnamentoMarca variante="rama-lateral" tono="oscuro" paleta="botanica" espejo={true} class="cs-rama-vaiven--alt absolute -top-6 -right-3 z-[1] w-22 opacity-28 sm:right-3 sm:w-30 sm:opacity-40 lg:right-8 lg:w-36 lg:opacity-48" />
 
       <div
         class="velo-orb velo-orb--salvia -top-20 -left-16 h-64 w-64"

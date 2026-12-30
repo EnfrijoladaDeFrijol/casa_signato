@@ -49,7 +49,7 @@ export const PREGUNTAS_FRECUENTES: PreguntaFrecuente[] = [
   {
     pregunta: '¿Puedo sumar funciones de otro paquete?',
     respuesta:
-      'Sí. Agrega música, boletos o formulario a Plata u Oro con un ajuste.',
+      'Sí. Puedes agregar música, boletos o formulario a Plata u Oro con un cargo individual por módulo, sin subir de paquete.',
   },
   {
     pregunta: '¿Cómo confirman asistencia?',

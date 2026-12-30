@@ -3,9 +3,25 @@ import { PREGUNTAS_FRECUENTES } from '../../data/landing';
 import OrnamentoMarca from './OrnamentoMarca.astro';
 ---
 
-<section id="preguntas" class="relative border-t border-signato-secundario/35 bg-white/45 py-16 sm:py-24">
+<section id="preguntas" class="velo-scope relative border-t border-signato-secundario/35 bg-white/45 py-16 sm:py-24">
   <span class="hilo-dorado--papel pointer-events-none absolute inset-x-[15%] -top-px block" aria-hidden="true"></span>
-  <div class="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
+
+  <!-- Ramitas botánicas con contraste de opacidad en los márgenes exteriores -->
+  <OrnamentoMarca
+    variante="rama-lateral"
+    tono="claro"
+    paleta="botanica"
+    espejo={true}
+    class="cs-rama-vaiven--alt absolute top-8 -right-5 z-0 w-22 opacity-35 sm:top-12 sm:right-[max(0.5rem,calc(50%-38rem))] sm:w-30 sm:opacity-48 lg:w-36 lg:opacity-56"
+  />
+  <OrnamentoMarca
+    variante="ramillete-eucalipto"
+    tono="claro"
+    paleta="botanica"
+    class="cs-rama-vaiven absolute bottom-4 -left-5 z-0 w-24 opacity-72 sm:bottom-8 sm:left-[max(0.25rem,calc(50%-39rem))] sm:w-32 sm:opacity-88 lg:w-40 lg:opacity-94"
+  />
+
+  <div class="relative z-10 mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
     <div data-reveal class="lg:col-span-4">
       <h2 class="font-display text-4xl font-medium leading-[1.06] text-signato-contraste sm:text-5xl">
         Preguntas frecuentes
@@ -13,9 +29,11 @@ import OrnamentoMarca from './OrnamentoMarca.astro';
       <div class="mt-4 flex items-center gap-2.5" aria-hidden="true">
         <span class="h-2 w-2 rotate-45 border border-signato-dorado-oscuro/70 bg-signato-dorado/20"></span>
         <span class="hilo-dorado--izq block w-20"></span>
+        <OrnamentoMarca variante="brote-hojas" tono="claro" paleta="botanica" class="-my-2 w-16 opacity-85 lg:hidden" />
       </div>
-      <div class="mt-8 hidden lg:block">
-        <OrnamentoMarca variante="sello-editorial" tono="claro" class="opacity-85" />
+      <div class="mt-8 hidden items-end gap-3 lg:flex">
+        <OrnamentoMarca variante="sello-editorial" tono="claro" class="opacity-90" />
+        <OrnamentoMarca variante="brote-hojas" tono="claro" paleta="botanica" class="mb-2 w-20 opacity-85" />
       </div>
     </div>
 
