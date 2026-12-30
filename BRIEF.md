@@ -45,10 +45,12 @@ Todas las invitaciones se renderizan desde un **único orquestador** (`src/compo
 - **Personalidad:** invitaciones digitales boutique — sobria, cálida, orgánica y de lujo accesible.
 - **Símbolo oficial:** Caballito de mar en SVG limpio.
 - **Paleta estricta de marca:**
-  - Lienzo / Fondo principal: `#F7F6F2` (Blanco Hueso / Alabastro — sensación de papel fino)
+  - Lienzo / Fondo principal: `#F7F6F2` (Blanco Hueso / Alabastro — sensación de papel fino de algodón)
   - Principal / Sello / CTAs: `#8BA888` (Verde Salvia apagado; variante oliva `#93A889`)
-  - Secundario / Acentos / Divisores: `#C6B4A6` (Arcilla suave / Arena)
+  - Secundario / Acentos estructurales / Divisores: `#C6B4A6` (Arcilla suave / Arena)
   - Contraste / Textos y títulos: `#363E35` (Verde Bosque Profundo / Carbón)
+  - Acento Joya / Folia Dorada: `#C5A565` (Dorado Champán / Pan de Oro — acento editorial de prestigio inspirado en papelería fina grabada al calor; variante luminosa `#DFC792` sobre fondos bosque oscuros `#363E35` y variante bronce antiguo `#876A37` para micro-textos e íconos con contraste AA sobre papel claro `#F7F6F2`).
+  - **Regla de proporción del dorado (5%–8% máximo):** El dorado actúa exclusivamente como *folia artesanal* (hilos de 1px, filigranas vectoriales de 4 puntas, filos especulares en cristal/biseles, palabras clave en *serif* cursiva sobre fondo bosque y acabados del paquete Oro). Prohibido usar amarillos saturados (`#FFD700`, mostaza o naranja) o cubrir fondos enteros de dorado.
   - **REGLA ABSOLUTA:** PROHIBIDO usar negro puro (`#000000`) en textos, bordes o fondos.
 - **Uso controlado de Liquid Glass + UI Espacial:**
   - Aplicar *UI Espacial* mediante aire generoso, ritmo visual limpio y elevación sutil.

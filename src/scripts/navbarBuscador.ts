@@ -225,6 +225,25 @@ export function inicializarBuscadorNavbar(
   const cotizarExterno = panel?.dataset.cotizarExterno === 'true';
 
   let abierto = false;
+  let tiraAtajosActual: HTMLElement | null = null;
+
+  const actualizarMascaraAtajos = (tira: HTMLElement | null) => {
+    if (!tira) return;
+    const maxScroll = tira.scrollWidth - tira.clientWidth;
+    if (maxScroll <= 2) {
+      tira.dataset.mask = 'none';
+      return;
+    }
+    const alInicio = tira.scrollLeft <= 3;
+    const alFinal = tira.scrollLeft >= maxScroll - 3;
+    if (alInicio) {
+      tira.dataset.mask = 'right';
+    } else if (alFinal) {
+      tira.dataset.mask = 'left';
+    } else {
+      tira.dataset.mask = 'both';
+    }
+  };
 
   const actualizarEtiquetaLimpiar = () => {
     if (!botonLimpiar || !input) return;
@@ -367,9 +386,19 @@ export function inicializarBuscadorNavbar(
         }
       });
 
+      tira.addEventListener(
+        'scroll',
+        () => actualizarMascaraAtajos(tira),
+        { passive: true },
+      );
+
+      tiraAtajosActual = tira;
       contenidoPanel.appendChild(tira);
+      window.requestAnimationFrame(() => actualizarMascaraAtajos(tira));
       return;
     }
+
+    tiraAtajosActual = null;
 
     if (panel) {
       panel.dataset.compact = 'false';
@@ -497,8 +526,52 @@ export function inicializarBuscadorNavbar(
         evento.preventDefault();
         primerResultado.click();
       }
+      return;
+    }
+
+    if (evento.key === 'ArrowDown') {
+      const primerResultado = contenidoPanel?.querySelector<HTMLAnchorElement>(
+        '[data-search-result="true"]',
+      );
+      if (primerResultado) {
+        evento.preventDefault();
+        primerResultado.focus();
+      }
     }
   });
+
+  contenidoPanel?.addEventListener('keydown', (evento) => {
+    if (evento.key !== 'ArrowDown' && evento.key !== 'ArrowUp') return;
+    const resultadosEls = Array.from(
+      contenidoPanel.querySelectorAll<HTMLAnchorElement>('[data-search-result="true"]'),
+    );
+    if (resultadosEls.length === 0) return;
+
+    const indiceActual = resultadosEls.indexOf(
+      document.activeElement as HTMLAnchorElement,
+    );
+    if (indiceActual === -1) return;
+
+    evento.preventDefault();
+    if (evento.key === 'ArrowDown') {
+      const siguiente = resultadosEls[indiceActual + 1] ?? resultadosEls[0];
+      siguiente?.focus();
+    } else if (indiceActual === 0) {
+      input?.focus();
+    } else {
+      resultadosEls[indiceActual - 1]?.focus();
+    }
+  });
+
+  window.addEventListener(
+    'resize',
+    () => {
+      if (abierto && tiraAtajosActual) {
+        actualizarMascaraAtajos(tiraAtajosActual);
+      }
+    },
+    { passive: true },
+  );
 
   document.addEventListener('keydown', (evento) => {
     if (evento.key === 'Escape' && abierto) {

@@ -1,0 +1,426 @@
+---
+import MarcaLayout from '../../layouts/MarcaLayout.astro';
+import Footer from './Footer.astro';
+import {
+  MARCA,
+  esWhatsappActivo,
+  obtenerEnlaceCotizacion,
+  obtenerEtiquetaCtaCotizar,
+} from '../../data/marca';
+import {
+  LEGAL_CONFIG,
+  NOTA_LEGAL_INFORMATIVA,
+  type SeccionLegal,
+} from '../../data/legal';
+import { PLANES_INFO, PLANES_ORDEN } from '../../utils/planes';
+
+interface EnlaceAlterno {
+  href: string;
+  etiqueta: string;
+}
+
+interface Props {
+  metaTitle: string;
+  metaDescription: string;
+  kicker: string;
+  titulo: string;
+  subtitulo: string;
+  secciones: SeccionLegal[];
+  documentoAlterno: EnlaceAlterno;
+}
+
+const {
+  metaTitle,
+  metaDescription,
+  kicker,
+  titulo,
+  subtitulo,
+  secciones,
+  documentoAlterno,
+} = Astro.props;
+
+const enlaceCotizar = obtenerEnlaceCotizacion();
+const usaWhatsapp = esWhatsappActivo();
+const etiquetaCotizar = obtenerEtiquetaCtaCotizar();
+const planesOficiales = PLANES_ORDEN.map((id) => PLANES_INFO[id]);
+---
+
+<MarcaLayout title={metaTitle} description={metaDescription} noindex={false}>
+  <a
+    href="#contenido-legal"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-signato-contraste focus:px-4 focus:py-2.5 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.14em] focus:text-signato-lienzo"
+  >
+    Saltar al contenido
+  </a>
+
+  <!-- Encabezado interno ligero y sticky -->
+  <header class="sticky top-0 z-30 border-b border-signato-secundario/35 bg-signato-lienzo/88 backdrop-blur-md">
+    <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 sm:py-3">
+      <a
+        href="/"
+        class="inline-flex min-h-[44px] min-w-0 items-center gap-2 text-signato-contraste transition-opacity hover:opacity-80 sm:gap-2.5"
+      >
+        <span class="inline-flex h-8 w-11 shrink-0 items-center justify-center overflow-hidden sm:h-9 sm:w-14">
+          <img
+            src="/marca/logo-color.png"
+            alt={MARCA.nombre}
+            width="108"
+            height="135"
+            class="h-auto w-full max-w-none -translate-y-[2%]"
+          />
+        </span>
+        <span class="truncate font-display text-xl font-semibold tracking-wide sm:text-2xl">
+          {MARCA.nombre}
+        </span>
+      </a>
+
+      <a
+        href="/"
+        class="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.11em] text-signato-contraste/80 transition-colors hover:text-signato-contraste sm:gap-2 sm:text-xs sm:tracking-[0.16em]"
+      >
+        <svg
+          class="h-3.5 w-3.5 text-signato-principal transition-transform duration-200 group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 sm:h-4 sm:w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M19 12H5m6-6-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Volver al inicio</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido-legal" class="flex-1 w-full min-w-0">
+    <!-- Hero editorial compacto sobre lienzo #F7F6F2 -->
+    <section class="border-b border-signato-secundario/40 bg-signato-lienzo pt-10 pb-8 sm:pt-14 sm:pb-10">
+      <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <div class="flex items-center gap-3">
+            <span class="h-px w-8 shrink-0 bg-signato-secundario" aria-hidden="true"></span>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-signato-principal">
+              {kicker}
+            </p>
+          </div>
+
+          <h1 class="font-display mt-3.5 text-4xl font-medium leading-[1.05] text-signato-contraste sm:text-5xl lg:text-[3.35rem]">
+            {titulo}
+          </h1>
+
+          <p class="mt-4 max-w-2xl text-sm leading-relaxed text-signato-contraste/75 sm:text-base">
+            {subtitulo}
+          </p>
+        </div>
+
+        <div class="mt-7 flex flex-col gap-2 border-t border-signato-secundario/40 pt-4 text-xs text-signato-contraste/70 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            Última actualización:{' '}
+            <span class="font-medium text-signato-contraste">
+              {LEGAL_CONFIG.fechaActualizacion}
+            </span>
+          </p>
+
+          <a
+            href={documentoAlterno.href}
+            class="group inline-flex min-h-[36px] items-center gap-1.5 font-semibold uppercase tracking-[0.14em] text-signato-principal transition-colors hover:text-signato-contraste"
+          >
+            <span>{documentoAlterno.etiqueta}</span>
+            <svg
+              class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cuerpo editorial e índice de lectura -->
+    <div class="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <!-- Índice plegable limpio para móvil y tablet -->
+      <details class="group mb-8 border-y border-signato-secundario/45 lg:hidden">
+        <summary class="flex min-h-[46px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-signato-contraste">
+          <span>Índice del documento ({secciones.length} secciones)</span>
+          <svg
+            class="h-4 w-4 shrink-0 text-signato-principal transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+        <nav aria-label="Índice móvil del documento" class="border-t border-signato-secundario/35 pb-3 pt-2">
+          <ol class="divide-y divide-signato-secundario/30">
+            {secciones.map((seccion) => (
+              <li>
+                <a
+                  href={`#${seccion.id}`}
+                  data-toc-movil
+                  class="flex min-h-[40px] items-baseline gap-3 py-2 text-sm text-signato-contraste/80 transition-colors hover:text-signato-contraste"
+                >
+                  <span class="font-display text-base italic tabular-nums text-signato-principal">
+                    {seccion.numero}
+                  </span>
+                  <span class="leading-snug">{seccion.titulo}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </details>
+
+      <div class="lg:grid lg:grid-cols-12 lg:items-start lg:gap-12">
+        <!-- Índice lateral sticky en escritorio separado por líneas de 1px -->
+        <aside class="hidden lg:col-span-4 lg:block xl:col-span-3">
+          <nav aria-label="Índice de secciones" class="sticky top-24">
+            <div class="flex items-center gap-2.5 pb-3">
+              <span class="h-px w-5 bg-signato-secundario" aria-hidden="true"></span>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-signato-principal">
+                Contenido
+              </p>
+            </div>
+
+            <ol class="divide-y divide-signato-secundario/35 border-y border-signato-secundario/45">
+              {secciones.map((seccion) => (
+                <li>
+                  <a
+                    href={`#${seccion.id}`}
+                    data-toc-link={seccion.id}
+                    class="group flex min-h-[42px] items-baseline gap-3 py-2.5 text-[13px] leading-snug text-signato-contraste/70 transition-colors hover:text-signato-contraste data-[activo=true]:font-semibold data-[activo=true]:text-signato-contraste"
+                  >
+                    <span class="font-display text-sm italic tabular-nums text-signato-principal transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none">
+                      {seccion.numero}
+                    </span>
+                    <span>{seccion.titulo}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+
+        <!-- Columna única de lectura cómoda -->
+        <div class="min-w-0 lg:col-span-8 xl:col-span-9">
+          <div class="max-w-3xl divide-y divide-signato-secundario/40">
+            {secciones.map((seccion) => (
+              <article
+                id={seccion.id}
+                data-legal-seccion
+                class="scroll-mt-24 py-8 first:pt-0 sm:py-10"
+              >
+                <div class="flex items-center gap-2.5">
+                  <span class="font-display text-lg font-medium italic tabular-nums text-signato-principal">
+                    {seccion.numero}
+                  </span>
+                  <span class="h-px w-6 bg-signato-secundario/75" aria-hidden="true"></span>
+                </div>
+
+                <h2 class="font-display mt-1.5 text-2xl font-medium leading-[1.15] text-signato-contraste sm:text-[1.9rem]">
+                  {seccion.titulo}
+                </h2>
+
+                <div class="mt-4 space-y-3.5 text-sm leading-[1.82] text-signato-contraste/85 sm:text-[15px]">
+                  {seccion.parrafos.map((parrafo) => (
+                    <p>{parrafo}</p>
+                  ))}
+                </div>
+
+                {seccion.mostrarTablaPaquetes && (
+                  <div
+                    class="mt-6 grid grid-cols-1 divide-y divide-signato-secundario/45 border-y border-signato-secundario/55 bg-white/45 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+                    aria-label="Resumen oficial de paquetes de Casa Signato"
+                  >
+                    {planesOficiales.map((plan) => (
+                      <div class="flex flex-col justify-between p-4 sm:p-5">
+                        <div>
+                          <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-display text-2xl font-semibold text-signato-contraste">
+                              {plan.nombre}
+                            </h3>
+                            <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-signato-principal">
+                              {plan.etiqueta}
+                            </span>
+                          </div>
+
+                          <p class="mt-2 font-display text-2xl font-medium tabular-nums text-signato-contraste">
+                            ${plan.precioMXN}{' '}
+                            <span class="font-body text-[11px] font-normal uppercase tracking-[0.12em] text-signato-contraste/65">
+                              MXN · pago único
+                            </span>
+                          </p>
+
+                          <p class="mt-1 text-xs text-signato-contraste/70">
+                            {plan.descripcion}
+                          </p>
+
+                          <ul class="mt-3.5 space-y-1.5 border-t border-signato-secundario/35 pt-3 text-xs leading-relaxed text-signato-contraste/80">
+                            {plan.beneficios.map((beneficio) => (
+                              <li class="flex items-baseline gap-2">
+                                <span
+                                  class="mt-2 h-px w-2.5 shrink-0 bg-signato-principal"
+                                  aria-hidden="true"
+                                />
+                                <span>{beneficio}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {seccion.puntos && seccion.puntos.length > 0 && (
+                  <ul class="mt-5 space-y-3.5 border-l border-signato-secundario/60 pl-4 sm:pl-5">
+                    {seccion.puntos.map((punto) => (
+                      <li class="text-sm leading-[1.78] text-signato-contraste/85 sm:text-[15px]">
+                        {punto.etiqueta && (
+                          <strong class="font-semibold text-signato-contraste">
+                            {punto.etiqueta}:{' '}
+                          </strong>
+                        )}
+                        <span>{punto.texto}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {seccion.notaDestacada && (
+                  <div class="mt-5 border-l-2 border-signato-principal bg-white/55 px-4 py-3.5 text-xs leading-[1.75] text-signato-contraste/80 sm:px-5 sm:text-[13.5px]">
+                    {seccion.notaDestacada}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+
+          <!-- Caja editorial final con glass-surface sutil -->
+          <div class="max-w-3xl">
+            <section
+              aria-labelledby="contacto-legal-titulo"
+              class="glass-surface mt-8 rounded-2xl p-6 sm:mt-10 sm:p-8"
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="h-px w-6 bg-signato-secundario" aria-hidden="true"></span>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-signato-principal">
+                  Atención y contacto oficial
+                </p>
+              </div>
+
+              <h2
+                id="contacto-legal-titulo"
+                class="font-display mt-2.5 text-2xl font-medium leading-tight text-signato-contraste sm:text-3xl"
+              >
+                ¿Tienes alguna consulta sobre este documento o tu invitación?
+              </h2>
+
+              <p class="mt-2.5 text-sm leading-relaxed text-signato-contraste/80">
+                Escríbenos directamente a{' '}
+                <a
+                  href={`mailto:${MARCA.email}`}
+                  class="font-medium text-signato-contraste underline decoration-signato-secundario underline-offset-4 transition-colors hover:text-signato-principal"
+                >
+                  {MARCA.email}
+                </a>
+                {' '}para dudas previas a contratar, soporte de enlaces activos o ejercicio de derechos ARCO.
+              </p>
+
+              <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <a
+                  href={enlaceCotizar}
+                  target={usaWhatsapp ? '_blank' : undefined}
+                  rel={usaWhatsapp ? 'noopener noreferrer' : undefined}
+                  class="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-signato-contraste px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-signato-lienzo transition-colors hover:bg-signato-principal sm:w-auto"
+                >
+                  <span>{etiquetaCotizar}</span>
+                  <svg
+                    class="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+
+                <button
+                  type="button"
+                  data-copiar-correo={MARCA.email}
+                  class="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-full border border-signato-contraste/25 bg-white/65 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-signato-contraste transition-colors hover:border-signato-principal hover:bg-white sm:w-auto"
+                >
+                  <span class="cs-swap">
+                    <span data-swap-a>Copiar {MARCA.email}</span>
+                    <span data-swap-b class="text-signato-principal">Correo copiado</span>
+                  </span>
+                </button>
+              </div>
+            </section>
+
+            <p class="mt-6 border-t border-signato-secundario/35 pt-5 text-xs leading-relaxed text-signato-contraste/60">
+              {NOTA_LEGAL_INFORMATIVA}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer rutaBase="/" />
+</MarcaLayout>
+
+<script>
+  const enlacesIndice = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'),
+  );
+  const articulos = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-legal-seccion]'),
+  );
+
+  const marcarSeccionActiva = (idActivo: string) => {
+    for (const enlace of enlacesIndice) {
+      if (enlace.dataset.tocLink === idActivo) {
+        enlace.dataset.activo = 'true';
+      } else {
+        delete enlace.dataset.activo;
+      }
+    }
+  };
+
+  if (enlacesIndice.length > 0 && articulos.length > 0 && 'IntersectionObserver' in window) {
+    marcarSeccionActiva(articulos[0].id);
+
+    const observadorIndice = new IntersectionObserver(
+      (entradas) => {
+        for (const entrada of entradas) {
+          if (entrada.isIntersecting) {
+            marcarSeccionActiva((entrada.target as HTMLElement).id);
+          }
+        }
+      },
+      { rootMargin: '-18% 0px -68% 0px', threshold: 0 },
+    );
+
+    articulos.forEach((articulo) => observadorIndice.observe(articulo));
+  }
+
+  // Cierra el sumario móvil al elegir una sección para liberar la lectura
+  const detallesMovil = document.querySelector<HTMLDetailsElement>('details.group');
+  const enlacesMovil = document.querySelectorAll<HTMLAnchorElement>('[data-toc-movil]');
+  enlacesMovil.forEach((enlace) => {
+    enlace.addEventListener('click', () => {
+      if (detallesMovil) detallesMovil.open = false;
+    });
+  });
+</script>

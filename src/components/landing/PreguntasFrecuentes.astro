@@ -1,13 +1,22 @@
 ---
 import { PREGUNTAS_FRECUENTES } from '../../data/landing';
+import OrnamentoMarca from './OrnamentoMarca.astro';
 ---
 
-<section id="preguntas" class="border-t border-signato-secundario/35 bg-white/45 py-16 sm:py-24">
+<section id="preguntas" class="relative border-t border-signato-secundario/35 bg-white/45 py-16 sm:py-24">
+  <span class="hilo-dorado--papel pointer-events-none absolute inset-x-[15%] -top-px block" aria-hidden="true"></span>
   <div class="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
     <div data-reveal class="lg:col-span-4">
       <h2 class="font-display text-4xl font-medium leading-[1.06] text-signato-contraste sm:text-5xl">
         Preguntas frecuentes
       </h2>
+      <div class="mt-4 flex items-center gap-2.5" aria-hidden="true">
+        <span class="h-2 w-2 rotate-45 border border-signato-dorado-oscuro/70 bg-signato-dorado/20"></span>
+        <span class="hilo-dorado--izq block w-20"></span>
+      </div>
+      <div class="mt-8 hidden lg:block">
+        <OrnamentoMarca variante="sello-editorial" tono="claro" class="opacity-85" />
+      </div>
     </div>
 
     <div class="divide-y divide-signato-secundario/45 border-y border-signato-secundario/45 lg:col-span-8">
@@ -18,12 +27,12 @@ import { PREGUNTAS_FRECUENTES } from '../../data/landing';
             data-faq-boton
             aria-expanded="false"
             aria-controls={`faq-panel-${idx}`}
-            class="flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-medium text-signato-contraste transition-colors hover:text-signato-principal active:scale-[0.995] sm:py-5"
+            class="group flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-medium text-signato-contraste transition-colors hover:text-signato-contraste active:scale-[0.995] sm:py-5"
           >
             <span>{item.pregunta}</span>
             <span
               data-faq-icono
-              class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-signato-secundario/60 text-signato-principal transition-transform duration-300"
+              class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-signato-secundario/60 text-signato-principal transition-[transform,border-color,background-color,color] duration-300 group-hover:border-signato-dorado/75 group-hover:text-signato-dorado-oscuro"
             >
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M12 5v14M5 12h14" stroke-linecap="round" />
@@ -62,6 +71,11 @@ import { PREGUNTAS_FRECUENTES } from '../../data/landing';
     panel?.classList.toggle('opacity-100', abrir);
     panel?.classList.toggle('opacity-0', !abrir);
     icono?.classList.toggle('rotate-45', abrir);
+    icono?.classList.toggle('border-signato-dorado', abrir);
+    icono?.classList.toggle('bg-signato-dorado/12', abrir);
+    icono?.classList.toggle('text-signato-dorado-oscuro', abrir);
+    icono?.classList.toggle('border-signato-secundario/60', !abrir);
+    icono?.classList.toggle('text-signato-principal', !abrir);
   };
 
   items.forEach((item) => {

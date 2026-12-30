@@ -3,6 +3,7 @@ import { clientes } from '../../data/clientes';
 import type { TemaColores } from '../../types/invitacion';
 import { PALETAS_POR_ID } from '../../utils/paletas';
 import { resolverModulos } from '../../utils/planes';
+import OrnamentoMarca from './OrnamentoMarca.astro';
 
 interface Props {
   sobreOscuro?: boolean;
@@ -117,6 +118,13 @@ const estiloVariablesSobre = [
     <!-- Halo atmosférico posterior para despegar ambos celulares del fondo verde bosque -->
     <div class="hero-phone-halo pointer-events-none" aria-hidden="true"></div>
 
+    <!-- Arco de invitación y ramitas de olivo en pan de oro que abrazan el dúo de dispositivos -->
+    <OrnamentoMarca
+      variante="halo-celulares"
+      tono="oscuro"
+      class="absolute -inset-x-[7.5%] -top-[9%] -bottom-[4%] z-0 h-[113%] w-[115%] opacity-80 sm:-inset-x-[11%] sm:-top-[10%] sm:w-[122%] sm:opacity-90"
+    />
+
     <!-- Sombra elíptica de contacto bajo el dúo de dispositivos -->
     <div class="hero-phone-sombra-piso pointer-events-none" aria-hidden="true"></div>
 
@@ -218,9 +226,10 @@ const estiloVariablesSobre = [
                     fill="url(#hero-sello-cera-grad)"
                   />
                   <circle cx="50" cy="50" r="37" stroke="var(--s-cera-luz)" stroke-opacity="0.34" stroke-width="1.2" />
+                  <circle cx="50" cy="50" r="34.8" stroke="#DFC792" stroke-opacity="0.45" stroke-width="0.75" stroke-dasharray="1.1 2.8" stroke-linecap="round" />
                   <circle cx="50" cy="50" r="32.5" fill="url(#hero-sello-cuno-grad)" />
                   <circle cx="50" cy="50" r="32.5" stroke="var(--s-cera-sombra)" stroke-opacity="0.52" stroke-width="1.4" />
-                  <circle cx="50" cy="50" r="29" stroke="var(--s-cera-luz)" stroke-opacity="0.44" stroke-width="0.9" />
+                  <circle cx="50" cy="50" r="29" stroke="#DFC792" stroke-opacity="0.6" stroke-width="0.9" />
                 </svg>
                 <span class="hero-sobre-iniciales font-display">{muestra.iniciales}</span>
               </span>
@@ -333,7 +342,7 @@ const estiloVariablesSobre = [
                   <p class="font-display text-balance text-[1.42rem] min-[380px]:text-[1.52rem] font-medium italic leading-[0.96] text-[#F7F6F2] drop-shadow-sm transition-transform duration-500 group-hover:scale-[1.02] sm:text-[1.85rem]">
                     {muestra.nombre}
                   </p>
-                  <span class="mx-auto mt-1.5 block h-px w-7 bg-[#F7F6F2]/45 sm:mt-2 sm:w-8" aria-hidden="true"></span>
+                  <span class="mx-auto mt-1.5 block h-px w-7 bg-signato-dorado-luz/65 sm:mt-2 sm:w-8" aria-hidden="true"></span>
                   <p class="mt-1.5 text-[7px] min-[380px]:text-[7.5px] font-medium uppercase tracking-[0.17em] text-[#F7F6F2]/88 sm:text-[8.5px] sm:tracking-[0.2em]">
                     {muestra.fecha}
                   </p>

@@ -1,6 +1,7 @@
 ---
 import { PASOS_PROCESO } from '../../data/landing';
 import BordeRasgado from '../secciones/BordeRasgado.astro';
+import OrnamentoMarca from './OrnamentoMarca.astro';
 
 const estrellaD =
   'M8 1.5C8.3 5.2 10.8 7.7 14.5 8 10.8 8.3 8.3 10.8 8 14.5 7.7 10.8 5.2 8.3 1.5 8 5.2 7.7 7.7 5.2 8 1.5Z';
@@ -25,9 +26,20 @@ const curvaDesktopBase = 'M 170.7 28 C 292 6, 430 6, 552 28 C 674 50, 812 50, 93
     </div>
     <div class="cf-capa-profundidad" data-cf-capa="0.11">
       <span class="cf-aro cf-aro--arcilla bottom-[17%] left-[6%] h-24 w-24 sm:h-32 sm:w-32"></span>
-      <span class="cf-aro cf-aro--salvia top-[46%] left-[12%] h-8 w-8 sm:h-11 sm:w-11"></span>
+      <span class="cf-aro cf-aro--dorado top-[46%] left-[12%] h-8 w-8 sm:h-11 sm:w-11"></span>
       <span class="cf-punto top-[24%] left-[20%]"></span>
-      <span class="cf-punto top-[58%] right-[15%]"></span>
+      <span class="cf-punto cf-punto--dorado top-[58%] right-[15%]"></span>
+      <OrnamentoMarca
+        variante="rama-lateral"
+        tono="claro"
+        espejo={true}
+        class="cs-rama-vaiven absolute top-10 -right-6 w-20 opacity-35 sm:top-14 sm:right-[max(0.5rem,calc(50%-38rem))] sm:w-28 sm:opacity-50 lg:w-32"
+      />
+      <OrnamentoMarca
+        variante="rama-lateral"
+        tono="claro"
+        class="cs-rama-vaiven--alt absolute bottom-10 -left-6 w-20 opacity-35 sm:bottom-12 sm:left-[max(0.5rem,calc(50%-38rem))] sm:w-28 sm:opacity-50 lg:w-32"
+      />
     </div>
   </div>
 
@@ -36,6 +48,7 @@ const curvaDesktopBase = 'M 170.7 28 C 292 6, 430 6, 552 28 C 674 50, 812 50, 93
       <h2 class="font-display text-4xl font-medium leading-[1.06] text-signato-contraste sm:text-5xl">
         Cómo funciona
       </h2>
+      <OrnamentoMarca variante="divisor-caligrafico" tono="claro" class="mt-3" />
     </div>
 
     <div
@@ -57,9 +70,9 @@ const curvaDesktopBase = 'M 170.7 28 C 292 6, 430 6, 552 28 C 674 50, 812 50, 93
         >
           <defs>
             <linearGradient id="cs-ruta-desk" x1="12%" y1="0%" x2="88%" y2="0%">
-              <stop offset="0%" stop-color="#769673" />
-              <stop offset="50%" stop-color="#62855F" />
-              <stop offset="100%" stop-color="#4A6B47" />
+              <stop offset="0%" stop-color="#6E8E6B" />
+              <stop offset="52%" stop-color="#8B8458" />
+              <stop offset="100%" stop-color="#A88644" />
             </linearGradient>
           </defs>
           <path
@@ -75,8 +88,8 @@ const curvaDesktopBase = 'M 170.7 28 C 292 6, 430 6, 552 28 C 674 50, 812 50, 93
             data-ruta-desk-halo
             class="ruta-trazo-anim"
             d={curvaDesktopBase}
-            stroke="#8BA888"
-            stroke-opacity="0.28"
+            stroke="#C5A565"
+            stroke-opacity="0.26"
             stroke-width="6.5"
             stroke-linecap="round"
           />
@@ -182,7 +195,13 @@ const curvaDesktopBase = 'M 170.7 28 C 292 6, 430 6, 552 28 C 674 50, 812 50, 93
                   ]}
                 >
                   {paso.destacado && (
-                    <span class="ruta-destino-brillo pointer-events-none absolute inset-0 lg:hidden" aria-hidden="true"></span>
+                    <>
+                      <span class="ruta-destino-brillo pointer-events-none absolute inset-0 lg:hidden" aria-hidden="true"></span>
+                      <span class="esquina-papel-oro esquina-papel-oro--tl !top-3 !left-3 lg:hidden" aria-hidden="true"></span>
+                      <span class="esquina-papel-oro esquina-papel-oro--tr !top-3 !right-3 lg:hidden" aria-hidden="true"></span>
+                      <span class="esquina-papel-oro esquina-papel-oro--bl !bottom-3 !left-3 lg:hidden" aria-hidden="true"></span>
+                      <span class="esquina-papel-oro esquina-papel-oro--br !bottom-3 !right-3 lg:hidden" aria-hidden="true"></span>
+                    </>
                   )}
 
                   <h3
@@ -236,8 +255,8 @@ const curvaDesktopBase = 'M 170.7 28 C 292 6, 430 6, 552 28 C 674 50, 812 50, 93
                       data-ruta-movil-halo
                       class="ruta-trazo-anim"
                       d={curvaMovilBase}
-                      stroke="#8BA888"
-                      stroke-opacity="0.24"
+                      stroke={idx === 0 ? '#8BA888' : '#C5A565'}
+                      stroke-opacity="0.26"
                       stroke-width="5.5"
                       stroke-linecap="round"
                     />
@@ -245,7 +264,7 @@ const curvaDesktopBase = 'M 170.7 28 C 292 6, 430 6, 552 28 C 674 50, 812 50, 93
                       data-ruta-movil-trazo
                       class="ruta-trazo-anim"
                       d={curvaMovilBase}
-                      stroke={idx === 0 ? '#668863' : '#4E704B'}
+                      stroke={idx === 0 ? '#668863' : '#9E7D40'}
                       stroke-width="1.9"
                       stroke-linecap="round"
                     />

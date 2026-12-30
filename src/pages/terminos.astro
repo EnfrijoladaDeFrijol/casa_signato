@@ -1,0 +1,18 @@
+---
+import DocumentoLegal from '../components/landing/DocumentoLegal.astro';
+import { MARCA } from '../data/marca';
+import { SECCIONES_TERMINOS } from '../data/legal';
+---
+
+<DocumentoLegal
+  metaTitle={`Términos y Condiciones | ${MARCA.nombre}`}
+  metaDescription={`Términos y Condiciones de contratación de ${MARCA.nombre}: alcance de los paquetes Plata, Oro y Diamante, tiempos de entrega, revisiones y vigencia en México.`}
+  kicker="Condiciones del servicio · México"
+  titulo="Términos y Condiciones"
+  subtitulo={`Condiciones claras y directas para la contratación, personalización, entrega y vigencia de las invitaciones digitales de ${MARCA.nombre} en México.`}
+  secciones={SECCIONES_TERMINOS}
+  documentoAlterno={{
+    href: '/privacidad',
+    etiqueta: 'Consultar Aviso de Privacidad',
+  }}
+/>

@@ -5,6 +5,7 @@ import {
   obtenerEnlaceCotizacion,
   obtenerEtiquetaCtaCotizar,
 } from '../../data/marca';
+import OrnamentoMarca from './OrnamentoMarca.astro';
 
 const enlaceCotizar = obtenerEnlaceCotizacion();
 const usaWhatsapp = esWhatsappActivo();
@@ -15,10 +16,25 @@ const etiquetaCotizar = obtenerEtiquetaCtaCotizar();
   <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
     <div
       data-reveal
-      class="velo-scope relative overflow-hidden rounded-[2rem] bg-signato-contraste px-6 py-12 text-center text-signato-lienzo sm:rounded-[2.5rem] sm:px-12 sm:py-16"
+      class="velo-scope filo-dorado-sup relative overflow-hidden rounded-[2rem] border border-signato-dorado/32 bg-signato-contraste px-6 py-14 text-center text-signato-lienzo shadow-[inset_0_0_0_1px_rgba(223,199,146,0.08)] sm:rounded-[2.5rem] sm:px-12 sm:py-[4.5rem]"
     >
+      <!-- Marco interior grabado y 4 esquineros de papelería en pan de oro -->
+      <span class="marco-invitacion-dorado" aria-hidden="true"></span>
+      <OrnamentoMarca variante="esquina-filigrana" tono="oscuro" class="absolute top-3.5 left-3.5 z-[2] h-7 w-7 opacity-80 sm:top-5 sm:left-5 sm:h-9 sm:w-9" />
+      <OrnamentoMarca variante="esquina-filigrana" tono="oscuro" class="absolute top-3.5 right-3.5 z-[2] h-7 w-7 -scale-x-100 opacity-80 sm:top-5 sm:right-5 sm:h-9 sm:w-9" />
+      <OrnamentoMarca variante="esquina-filigrana" tono="oscuro" class="absolute bottom-3.5 left-3.5 z-[2] h-7 w-7 -scale-y-100 opacity-75 sm:bottom-5 sm:left-5 sm:h-9 sm:w-9" />
+      <OrnamentoMarca variante="esquina-filigrana" tono="oscuro" class="absolute right-3.5 bottom-3.5 z-[2] h-7 w-7 rotate-180 opacity-75 sm:right-5 sm:bottom-5 sm:h-9 sm:w-9" />
+
+      <!-- Ramitas botánicas doradas en marca de agua dentro del pliego oscuro -->
+      <OrnamentoMarca variante="rama-lateral" tono="oscuro" class="cs-rama-vaiven absolute -bottom-6 left-2 z-[1] hidden w-28 opacity-35 sm:block lg:left-8 lg:w-32" />
+      <OrnamentoMarca variante="rama-lateral" tono="oscuro" espejo={true} class="cs-rama-vaiven--alt absolute -top-6 right-2 z-[1] hidden w-28 opacity-35 sm:block lg:right-8 lg:w-32" />
+
       <div
         class="velo-orb velo-orb--salvia -top-20 -left-16 h-64 w-64"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="velo-orb velo-orb--dorado top-1/2 left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 opacity-75"
         aria-hidden="true"
       ></div>
       <div
@@ -26,21 +42,25 @@ const etiquetaCotizar = obtenerEtiquetaCtaCotizar();
         aria-hidden="true"
       ></div>
 
-      <div class="relative mx-auto max-w-2xl">
-        <div class="mx-auto inline-flex h-12 w-20 items-center justify-center overflow-hidden">
-          <img
-            src="/marca/logo-blanco.png"
-            alt={MARCA.nombre}
-            loading="lazy"
-            width="108"
-            height="135"
-            class="h-auto w-full max-w-none -translate-y-[2%]"
-          />
+      <div class="relative z-[3] mx-auto max-w-2xl">
+        <!-- Corona botánica en pan de oro abrazando el emblema oficial -->
+        <div class="relative mx-auto flex h-16 w-52 items-center justify-center sm:h-[4.25rem] sm:w-56">
+          <OrnamentoMarca variante="corona-emblema" tono="oscuro" class="absolute inset-0 h-full w-full" />
+          <div class="relative inline-flex h-11 w-[4.4rem] items-center justify-center overflow-hidden">
+            <img
+              src="/marca/logo-blanco.png"
+              alt={MARCA.nombre}
+              loading="lazy"
+              width="108"
+              height="135"
+              class="h-auto w-full max-w-none -translate-y-[2%]"
+            />
+          </div>
         </div>
 
         <h2 class="font-display mt-4 text-4xl font-medium leading-[1.06] text-signato-lienzo sm:text-5xl">
           Reserva tu{' '}
-          <em class="font-normal italic text-signato-secundario">invitación digital</em>
+          <em class="texto-folia-dorada font-normal italic">invitación digital</em>
         </h2>
 
         <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-signato-lienzo/80 sm:text-base">
@@ -52,7 +72,7 @@ const etiquetaCotizar = obtenerEtiquetaCtaCotizar();
             href={enlaceCotizar}
             target={usaWhatsapp ? '_blank' : undefined}
             rel={usaWhatsapp ? 'noopener noreferrer' : undefined}
-            class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-signato-principal px-7 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-signato-lienzo transition-all hover:bg-signato-lienzo hover:text-signato-contraste active:scale-[0.98] sm:w-auto"
+            class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-signato-dorado-luz/45 bg-signato-principal px-7 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-signato-lienzo shadow-[inset_0_1px_0_rgba(240,223,186,0.34)] transition-all hover:border-signato-dorado-luz hover:bg-signato-lienzo hover:text-signato-contraste active:scale-[0.98] sm:w-auto"
           >
             <span>{etiquetaCotizar}</span>
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -63,11 +83,11 @@ const etiquetaCotizar = obtenerEtiquetaCtaCotizar();
           <button
             type="button"
             data-copiar-correo={MARCA.email}
-            class="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-full border border-signato-lienzo/30 px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-signato-lienzo transition-colors hover:border-signato-lienzo/65 active:scale-[0.98] sm:w-auto"
+            class="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-full border border-signato-dorado-luz/32 px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-signato-lienzo transition-colors hover:border-signato-dorado-luz/75 active:scale-[0.98] sm:w-auto"
           >
             <span class="cs-swap">
               <span data-swap-a>Copiar {MARCA.email}</span>
-              <span data-swap-b class="text-signato-secundario">Correo copiado</span>
+              <span data-swap-b class="text-signato-dorado-luz">Correo copiado</span>
             </span>
           </button>
         </div>

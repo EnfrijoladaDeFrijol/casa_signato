@@ -14,6 +14,9 @@ import Footer from '../components/landing/Footer.astro';
   title="Casa Signato | Invitaciones Digitales Boutique en México"
   description="Invitaciones digitales boutique para XV Años, bodas, bautizos y cumpleaños. Envíos ilimitados por WhatsApp, entrega en 24 a 72 horas y pago único desde $349 MXN."
 >
+  <div class="marca-progreso" aria-hidden="true">
+    <span class="marca-progreso__barra" data-marca-progreso></span>
+  </div>
   <Navbar />
   <main class="flex-1 w-full min-w-0">
     <Hero />
@@ -25,3 +28,24 @@ import Footer from '../components/landing/Footer.astro';
   </main>
   <Footer />
 </MarcaLayout>
+
+<script>
+  const barra = document.querySelector<HTMLElement>('[data-marca-progreso]');
+  if (barra) {
+    let rafId = 0;
+    const pintar = () => {
+      rafId = 0;
+      const max =
+        document.documentElement.scrollHeight -
+        (window.innerHeight || document.documentElement.clientHeight);
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      barra.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+    const programar = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(pintar);
+    };
+    window.addEventListener('scroll', programar, { passive: true });
+    window.addEventListener('resize', programar, { passive: true });
+    pintar();
+  }
+</script>

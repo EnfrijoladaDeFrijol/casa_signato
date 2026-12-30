@@ -157,44 +157,58 @@ const indiceBusquedaJson = JSON.stringify([
   data-scrolled="false"
   data-hidden="false"
   data-search-open="false"
+  data-menu-open="false"
   class="nav-header"
 >
   <div class="nav-shell">
     <div class="nav-bar">
-      <div class="nav-bar-inner mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-2.5">
+      <div class="nav-bar-inner mx-auto w-full max-w-6xl">
+        <button
+          type="button"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav-movil-menu"
+          aria-label="Abrir menú de navegación"
+          class="nav-toggle nav-menu-toggle relative inline-flex h-10 w-10 items-center justify-center rounded-full active:scale-95 md:hidden"
+        >
+          <svg class="h-[19px] w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path class="nav-icono-abrir" data-icono-abrir d="M4.5 7.5h15M4.5 12h15M4.5 16.5h15" stroke-linecap="round" />
+            <path class="nav-icono-cerrar" data-icono-cerrar d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke-linecap="round" />
+          </svg>
+        </button>
+
         <a
           href="#inicio"
           data-nav-enlace
-          class="nav-brand inline-flex min-h-[44px] shrink-0 items-center gap-2.5 pr-2 hover:opacity-85"
+          aria-label={MARCA.nombre}
+          class="nav-brand min-h-[40px] shrink-0 hover:opacity-85"
         >
-          <span class="nav-logo-stack relative inline-flex h-9 w-12 shrink-0 items-center justify-center">
+          <span class="nav-logo-stack" aria-hidden="true">
             <img
-              src="/marca/logo-blanco.png"
-              alt={MARCA.nombre}
-              width="48"
-              height="36"
+              src="/marca/nav-monograma-claro.webp"
+              alt=""
+              width="180"
+              height="104"
               decoding="async"
-              fetchpriority="high"
-              class="nav-logo-claro absolute inset-0 h-9 w-12 object-contain object-center"
+              class="nav-logo-claro"
             />
             <img
-              src="/marca/logo-color.png"
+              src="/marca/nav-monograma-color.webp"
               alt=""
-              aria-hidden="true"
-              width="48"
-              height="36"
+              width="180"
+              height="104"
               decoding="async"
-              class="nav-logo-color absolute inset-0 h-9 w-12 object-contain object-center"
+              class="nav-logo-color"
             />
           </span>
-          <span class="nav-brand-text font-display text-xl font-semibold leading-none tracking-wide sm:text-2xl">
+          <span class="nav-brand-text font-display py-0.5 text-[1.35rem] font-semibold leading-[1.16] tracking-[0.02em] sm:text-2xl">
             {MARCA.nombre}
           </span>
         </a>
 
-        <nav class="nav-desktop-links hidden items-center gap-7 md:flex" aria-label="Secciones principales">
+        <nav class="nav-desktop-links hidden items-center gap-5 md:flex lg:gap-7" aria-label="Secciones principales">
           {enlaces.map((item) => (
-            <a href={item.href} data-nav-seccion class="nav-link text-sm font-medium">
+            <a href={item.href} data-nav-seccion class="nav-link whitespace-nowrap text-sm font-medium">
               {item.etiqueta}
             </a>
           ))}
@@ -202,7 +216,7 @@ const indiceBusquedaJson = JSON.stringify([
 
         <div
           id="nav-search-inline"
-          class="nav-search-inline flex min-w-0 flex-1 items-center gap-1 sm:gap-2"
+          class="nav-search-inline flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2"
           role="search"
         >
           <svg
@@ -232,7 +246,7 @@ const indiceBusquedaJson = JSON.stringify([
             type="button"
             id="nav-search-clear"
             aria-label="Cerrar búsqueda"
-            class="nav-search-clear -mr-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full active:scale-95 sm:mr-0"
+            class="nav-toggle nav-search-clear relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full active:scale-95"
           >
             <svg
               class="h-4 w-4"
@@ -242,19 +256,19 @@ const indiceBusquedaJson = JSON.stringify([
               stroke-width="1.5"
               aria-hidden="true"
             >
-              <path d="M6 6l12 12M18 6l-12 12" stroke-linecap="round" />
+              <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke-linecap="round" />
             </svg>
           </button>
         </div>
 
-        <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+        <div class="nav-actions flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
           <button
             type="button"
             id="nav-search-toggle"
             aria-expanded="false"
             aria-controls="nav-search-panel"
             aria-label="Buscar muestras, paquetes o dudas"
-            class="nav-toggle nav-search-toggle inline-flex h-10 w-10 items-center justify-center rounded-full active:scale-95"
+            class="nav-toggle nav-search-toggle relative inline-flex h-10 w-10 items-center justify-center rounded-full active:scale-95"
           >
             <svg
               class="h-[18px] w-[18px]"
@@ -273,24 +287,18 @@ const indiceBusquedaJson = JSON.stringify([
             href={enlaceCotizar}
             target={usaWhatsapp ? '_blank' : undefined}
             rel={usaWhatsapp ? 'noopener noreferrer' : undefined}
-            class="nav-cta hidden min-h-[40px] items-center justify-center rounded-full px-5 py-1.5 text-[13px] font-medium tracking-[0.02em] active:scale-[0.98] md:inline-flex"
+            class="nav-cta group hidden min-h-[40px] items-center justify-center gap-1.5 rounded-full px-5 py-1.5 text-[13px] font-medium tracking-[0.02em] active:scale-[0.98] md:inline-flex"
           >
-            Cotizar
-          </a>
-
-          <button
-            type="button"
-            id="nav-toggle"
-            aria-expanded="false"
-            aria-controls="nav-movil-menu"
-            aria-label="Abrir menú de navegación"
-            class="nav-toggle inline-flex h-10 w-10 items-center justify-center rounded-full active:scale-95 md:hidden"
-          >
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path data-icono-abrir d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
-              <path data-icono-cerrar class="hidden" d="M6 6l12 12M18 6l-12 12" stroke-linecap="round" />
+            <svg
+              class="h-2.5 w-2.5 text-signato-dorado-luz transition-transform duration-300 group-hover:rotate-45"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M8 1.5C8.3 5.2 10.8 7.7 14.5 8 10.8 8.3 8.3 10.8 8 14.5 7.7 10.8 5.2 8.3 1.5 8 5.2 7.7 7.7 5.2 8 1.5Z" />
             </svg>
-          </button>
+            <span>Cotizar</span>
+          </a>
         </div>
       </div>
     </div>
@@ -349,8 +357,6 @@ const indiceBusquedaJson = JSON.stringify([
   const header = document.getElementById('site-navbar');
   const boton = document.getElementById('nav-toggle');
   const menu = document.getElementById('nav-movil-menu');
-  const iconoAbrir = boton?.querySelector('[data-icono-abrir]');
-  const iconoCerrar = boton?.querySelector('[data-icono-cerrar]');
 
   let menuAbierto = false;
   let cerrarBusqueda: ((opciones?: { devolverFoco?: boolean }) => void) | null = null;
@@ -360,14 +366,18 @@ const indiceBusquedaJson = JSON.stringify([
     if (!boton || !menu || menuAbierto === abrir) return;
     if (abrir) {
       cerrarBusqueda?.({ devolverFoco: false });
+      if (header) {
+        header.dataset.hidden = 'false';
+      }
     }
     menuAbierto = abrir;
+    if (header) {
+      header.dataset.menuOpen = abrir ? 'true' : 'false';
+    }
     boton.setAttribute('aria-expanded', abrir ? 'true' : 'false');
     boton.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú de navegación');
     menu.classList.toggle('hidden', !abrir);
     menu.classList.toggle('flex', abrir);
-    iconoAbrir?.classList.toggle('hidden', abrir);
-    iconoCerrar?.classList.toggle('hidden', !abrir);
   };
 
   if (header) {

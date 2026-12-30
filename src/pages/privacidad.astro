@@ -1,0 +1,18 @@
+---
+import DocumentoLegal from '../components/landing/DocumentoLegal.astro';
+import { MARCA } from '../data/marca';
+import { SECCIONES_PRIVACIDAD } from '../data/legal';
+---
+
+<DocumentoLegal
+  metaTitle={`Aviso de Privacidad | ${MARCA.nombre}`}
+  metaDescription={`Aviso de Privacidad Integral de ${MARCA.nombre} conforme a la LFPDPPP vigente en México. Conoce cómo protegemos los datos de clientes e invitados.`}
+  kicker="Protección de datos · México"
+  titulo="Aviso de Privacidad"
+  subtitulo={`Conoce de forma clara qué datos recabamos en ${MARCA.nombre}, para qué los utilizamos, en qué plataformas se alojan y cómo ejercer tus derechos ARCO conforme a la legislación vigente en México.`}
+  secciones={SECCIONES_PRIVACIDAD}
+  documentoAlterno={{
+    href: '/terminos',
+    etiqueta: 'Consultar Términos y Condiciones',
+  }}
+/>

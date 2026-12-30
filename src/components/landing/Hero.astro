@@ -1,5 +1,6 @@
 ---
 import HeroMockup from './HeroMockup.astro';
+import OrnamentoMarca from './OrnamentoMarca.astro';
 import {
   esWhatsappActivo,
   obtenerEnlaceCotizacion,
@@ -41,8 +42,8 @@ const capasAtmosfera = [
         estilo: 'left: 24%; width: 12px; height: 12px; --b-dur: 18s; --b-delay: -12s; --b-dx: -9px; --b-op: 0.34; --b-y: 26%;',
       },
       {
-        clase: 'cs-burbuja--aro-arcilla',
-        estilo: 'left: 72%; width: 14px; height: 14px; --b-dur: 19.5s; --b-delay: -7s; --b-dx: 9px; --b-op: 0.34; --b-y: 30%;',
+        clase: 'cs-burbuja--aro-dorado',
+        estilo: 'left: 72%; width: 14px; height: 14px; --b-dur: 19.5s; --b-delay: -7s; --b-dx: 9px; --b-op: 0.38; --b-y: 30%;',
       },
       {
         clase: 'cs-burbuja--aro-tenue',
@@ -54,16 +55,16 @@ const capasAtmosfera = [
     factorScroll: '0.46',
     elementos: [
       {
-        clase: 'cs-burbuja--destello',
-        estilo: 'left: 14%; width: 6px; height: 6px; --b-dur: 15s; --b-delay: -2.5s; --b-dx: -7px; --b-op: 0.42; --b-y: 36%;',
+        clase: 'cs-burbuja--destello-dorado',
+        estilo: 'left: 14%; width: 6px; height: 6px; --b-dur: 15s; --b-delay: -2.5s; --b-dx: -7px; --b-op: 0.48; --b-y: 36%;',
       },
       {
         clase: 'cs-burbuja--destello',
         estilo: 'left: 33%; width: 5px; height: 5px; --b-dur: 14s; --b-delay: -9.5s; --b-dx: 8px; --b-op: 0.36; --b-y: 82%;',
       },
       {
-        clase: 'cs-burbuja--destello',
-        estilo: 'left: 63%; width: 6px; height: 6px; --b-dur: 16s; --b-delay: -5.5s; --b-dx: -8px; --b-op: 0.38; --b-y: 18%;',
+        clase: 'cs-burbuja--destello-dorado',
+        estilo: 'left: 63%; width: 6px; height: 6px; --b-dur: 16s; --b-delay: -5.5s; --b-dx: -8px; --b-op: 0.46; --b-y: 18%;',
       },
       {
         clase: 'cs-burbuja--destello',
@@ -86,6 +87,9 @@ const capasAtmosfera = [
     <div class="hero-profundidad" data-hero-capa="0.22">
       <div class="hero-velo hero-velo--arcilla cs-velo-respirar-alt -right-20 bottom-10 h-80 w-80 sm:h-[32rem] sm:w-[32rem] lg:right-[6%] lg:bottom-8"></div>
     </div>
+    <div class="hero-profundidad" data-hero-capa="0.18">
+      <div class="hero-velo hero-velo--dorado cs-velo-respirar top-1/3 right-[12%] h-64 w-64 sm:h-96 sm:w-96"></div>
+    </div>
 
     <div class="hidden lg:block">
       {capasAtmosfera.map((capa) => (
@@ -98,16 +102,38 @@ const capasAtmosfera = [
     </div>
   </div>
 
+  <!-- Marco perimetral de esquineros grabados en pan de oro (como sobre de invitación de gala) -->
+  <div
+    class="pointer-events-none absolute inset-x-3.5 top-[4.5rem] bottom-3.5 z-[2] sm:inset-x-6 sm:top-[5.25rem] sm:bottom-5 lg:inset-x-9 lg:top-[5.5rem] lg:bottom-7"
+    aria-hidden="true"
+  >
+    <OrnamentoMarca variante="esquina-filigrana" tono="oscuro" class="absolute top-0 left-0 h-7 w-7 opacity-60 sm:h-9 sm:w-9 sm:opacity-75 lg:h-11 lg:w-11" />
+    <OrnamentoMarca variante="esquina-filigrana" tono="oscuro" class="absolute top-0 right-0 h-7 w-7 -scale-x-100 opacity-60 sm:h-9 sm:w-9 sm:opacity-75 lg:h-11 lg:w-11" />
+    <OrnamentoMarca variante="esquina-filigrana" tono="oscuro" class="absolute bottom-0 left-0 h-7 w-7 -scale-y-100 opacity-50 sm:h-9 sm:w-9 sm:opacity-70 lg:h-11 lg:w-11" />
+    <OrnamentoMarca variante="esquina-filigrana" tono="oscuro" class="absolute right-0 bottom-0 h-7 w-7 rotate-180 opacity-50 sm:h-9 sm:w-9 sm:opacity-70 lg:h-11 lg:w-11" />
+  </div>
+
   <!-- Contenido principal: jerarquía minimalista en celular, composición completa en escritorio -->
   <div class="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center px-5 pt-3 pb-4 sm:px-6 sm:pb-5 lg:pt-8 lg:pb-10">
     <div class="grid w-full items-center gap-6 sm:gap-9 lg:grid-cols-12 lg:gap-10">
       <div class="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
+        <!-- Remate botánico simétrico en móvil/tablet; florón alineado al margen izquierdo en escritorio -->
+        <OrnamentoMarca variante="crest-hero" tono="oscuro" class="cs-enter mb-2.5 sm:mb-3.5 lg:hidden" />
+        <div class="cs-enter mb-4 hidden items-center gap-2.5 lg:flex" style="--i: 0" aria-hidden="true">
+          <svg class="h-4 w-8 overflow-visible" viewBox="0 0 34 16" fill="none">
+            <path d="M8 1.6 L13.8 8 L8 14.4 L2.2 8 Z" fill="#DFC792" fill-opacity="0.16" stroke="#F3E4C2" stroke-width="0.95" />
+            <path d="M8 4.8 C8.2 6.8 9.2 7.8 11.2 8 C9.2 8.2 8.2 9.2 8 11.2 C7.8 9.2 6.8 8.2 4.8 8 C6.8 7.8 7.8 6.8 8 4.8 Z" fill="#F3E4C2" />
+            <path d="M16.5 8 C20.5 3.6 26.8 3.6 31.2 7.4 C26.8 9.8 21 9.8 16.5 8 Z" fill="#DFC792" fill-opacity="0.22" stroke="#F0DFBA" stroke-opacity="0.78" stroke-width="0.8" />
+            <circle cx="33" cy="8" r="1.15" fill="#F3E4C2" fill-opacity="0.85" />
+          </svg>
+          <span class="h-px w-24 bg-gradient-to-r from-signato-dorado-luz/75 via-signato-dorado/40 to-transparent"></span>
+        </div>
         <h1
           class="cs-enter font-display max-w-xl text-[2.05rem] min-[380px]:text-[2.2rem] font-medium leading-[1.08] tracking-[-0.01em] text-signato-lienzo sm:text-5xl lg:max-w-none lg:text-[4.2rem] lg:leading-[1.04]"
           style="--i: 0"
         >
           Invitaciones digitales para{' '}
-          <em class="font-normal italic text-[#A9C4A6]">XV Años, bodas</em>{' '}
+          <em class="texto-folia-dorada font-normal italic">XV Años, bodas</em>{' '}
           y bautizos
         </h1>
 
@@ -127,12 +153,12 @@ const capasAtmosfera = [
             href={enlaceCotizar}
             target={usaWhatsapp ? '_blank' : undefined}
             rel={usaWhatsapp ? 'noopener noreferrer' : undefined}
-            class="group inline-flex min-h-[44px] items-center justify-center px-1 text-[14px] font-normal tracking-[0.02em] text-signato-lienzo/90 transition-colors duration-300 hover:text-signato-lienzo"
+            class="group inline-flex min-h-[44px] items-center justify-center px-1 text-[14px] font-normal tracking-[0.02em] text-signato-lienzo/92 transition-colors duration-300 hover:text-signato-lienzo"
           >
-            <span class="inline-flex items-center gap-1.5 border-b border-signato-secundario/60 pb-1 transition-colors duration-300 group-hover:border-signato-lienzo">
+            <span class="inline-flex items-center gap-1.5 border-b border-signato-dorado/65 pb-1 transition-colors duration-300 group-hover:border-signato-dorado-luz">
               <span>{etiquetaCotizar}</span>
               <svg
-                class="h-3.5 w-3.5 text-signato-secundario transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signato-lienzo"
+                class="h-3.5 w-3.5 text-signato-dorado-luz transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signato-lienzo"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -173,14 +199,14 @@ const capasAtmosfera = [
       </div>
       <div class="hero-metricas-col min-w-0 px-1">
         <dt class="text-[9px] font-medium uppercase tracking-[0.2em] text-signato-lienzo/55">Pago único</dt>
-        <dd class="font-display mt-1.5 whitespace-nowrap text-[17px] font-medium italic leading-none text-[#A9C4A6]">
+        <dd class="font-display mt-1.5 whitespace-nowrap text-[17px] font-medium italic leading-none text-signato-dorado-luz">
           Desde $349
         </dd>
       </div>
     </dl>
 
     <dl
-      class="cs-enter glass-dark-sutil hidden w-full max-w-md grid-cols-3 divide-x divide-signato-lienzo/15 rounded-xl px-2 py-2.5 text-center sm:max-w-lg sm:py-3 lg:grid"
+      class="cs-enter glass-dark-sutil filo-dorado-sup hidden w-full max-w-md grid-cols-3 divide-x divide-signato-dorado/20 rounded-xl px-2 py-2.5 text-center sm:max-w-lg sm:py-3 lg:grid"
       style="--i: 3"
     >
       <div class="min-w-0 px-1.5">
@@ -203,7 +229,7 @@ const capasAtmosfera = [
         <dt class="text-[9.5px] font-medium uppercase tracking-[0.14em] text-signato-lienzo/60 sm:text-[10px]">
           Pago único
         </dt>
-        <dd class="font-display mt-0.5 whitespace-nowrap text-base font-semibold leading-tight text-[#A9C4A6] sm:text-xl">
+        <dd class="font-display mt-0.5 whitespace-nowrap text-base font-semibold italic leading-tight text-signato-dorado-luz sm:text-xl">
           Desde $349
         </dd>
       </div>
@@ -212,7 +238,7 @@ const capasAtmosfera = [
     <a
       href="#muestras"
       aria-label="Explorar muestras interactivas"
-      class="cs-flecha-bajar hidden h-8 w-8 items-center justify-center rounded-full text-signato-lienzo/70 transition-colors hover:text-signato-lienzo lg:inline-flex"
+      class="cs-flecha-bajar hidden h-8 w-8 items-center justify-center rounded-full text-signato-dorado-luz/75 transition-colors hover:text-signato-dorado-luz lg:inline-flex"
     >
       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
         <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
